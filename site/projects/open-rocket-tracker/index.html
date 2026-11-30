@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Rocket Tracker · Cooper Brown</title>
+  <!-- build:head -->
+  <meta name="description" content="An open-source optical and thermal rocket tracker: a two-axis harmonic-drive gimbal with a 4K zoom camera and FLIR Boson, auto-pointing at aircraft over ADS-B.">
+  <link rel="canonical" href="https://cooperbrown.org/projects/open-rocket-tracker/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Open Rocket Tracker · Cooper Brown">
+  <meta property="og:description" content="An open-source optical and thermal rocket tracker: a two-axis harmonic-drive gimbal with a 4K zoom camera and FLIR Boson, auto-pointing at aircraft over ADS-B.">
+  <meta property="og:url" content="https://cooperbrown.org/projects/open-rocket-tracker/">
+  <meta property="og:image" content="https://cooperbrown.org/projects/open-rocket-tracker/day.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Open Rocket Tracker", "description": "An open-source optical and thermal rocket tracker: a two-axis harmonic-drive gimbal with a 4K zoom camera and FLIR Boson, auto-pointing at aircraft over ADS-B.", "image": "https://cooperbrown.org/projects/open-rocket-tracker/day.jpg", "url": "https://cooperbrown.org/projects/open-rocket-tracker/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}}</script>
+<!-- /build:head -->
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <a class="name" href="/">Cooper Brown</a>
+    <nav>
+      <a href="/projects/">← All projects</a>
+    </nav>
+  </header>
+
+  <!-- Hand-written page. Media made with tools/make_loop.py from source-media/rocket-tracker/. -->
+  <article class="article">
+    <h1>Open Rocket Tracker</h1>
+
+    <p class="lede">An open-source optical and thermal tracker for rockets: a two-axis gimbal on harmonic drives carrying a 4K camera behind a 10× zoom lens and a FLIR thermal core. Airliners make a great test target, since they broadcast their position over ADS-B and there's almost always one overhead.</p>
+    <div class="figrow n1"><figure><video src="day.mp4" poster="day.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="Live feed of an airliner held in frame by the tracker"></video><figcaption>Fig. 1 — An airliner held in frame on the live feed</figcaption></figure></div>
+
+    <h2><span>The gimbal</span><time datetime="2026-08-01">2026-08-01</time></h2>
+    <table class="spec">
+      <tbody>
+        <tr><th>Axes</th><td>Azimuth and elevation</td></tr>
+        <tr><th>Drives</th><td>MKS SERVO42D CAN closed-loop NEMA&nbsp;17 steppers, CAN at 500&nbsp;kbit/s</td></tr>
+        <tr><th>Reducers</th><td>MINIF11 harmonic drives, 50:1, ≤20&nbsp;arcsec backlash</td></tr>
+        <tr><th>Bearing</th><td>THK RU42 cross roller ring</td></tr>
+        <tr><th>Camera</th><td>ZWO ASI678MC, Sony IMX678, 3840&nbsp;×&nbsp;2160 at up to 47.5&nbsp;fps</td></tr>
+        <tr><th>Lens</th><td>Computar H10Z0812MP, 8–80&nbsp;mm F1.2, motorized zoom, focus and iris</td></tr>
+        <tr><th>Thermal</th><td>FLIR Boson 320, 320&nbsp;×&nbsp;256 raw 16-bit at 60&nbsp;Hz</td></tr>
+        <tr><th>Compute</th><td>A laptop, or a Jetson Orin on the mount</td></tr>
+      </tbody>
+    </table>
+    <p>The motion control taught me the most. The drives ramp speed magnitude, but they flip the direction bit instantly, so a reversal at speed hits the gearbox as a step load. I do the ramp on the host instead, send the drive an acceleration of zero, and walk the setpoint through zero speed. That is what protects the harmonic reducers.</p>
+    <p>On a ±90° sine sweep at the output of the 50:1 reducer, tracking error was 0.31° max and 0.11° mean.</p>
+
+    <h2><span>Tracking airliners</span><time datetime="2026-08-06">2026-08-06</time></h2>
+    <p>The first version, the orange one, sat on a patio table and held airliners in frame as they passed behind a palm tree and the neighbor's roof, in daylight and after dark. At night the visible camera sees little more than the nav lights.</p>
+    <div class="figrow n1"><figure><img src="v1.jpg" alt="The first, orange version of the tracker on a patio table" width="780" height="585" loading="lazy"><figcaption>Fig. 2 — The first version</figcaption></figure></div>
+    <div class="figrow n1"><figure><video src="night.mp4" poster="night.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="An airliner's nav lights held in frame at night"></video><figcaption>Fig. 3 — A night pass</figcaption></figure></div>
+
+    <h2><span>Thermal</span><time datetime="2026-07-12">2026-07-12</time></h2>
+    <p>The Boson's SDK documents a command for switching the USB stream to raw 16-bit, but this unit's firmware rejects the whole module it lives in. It turns out the camera already offers a native <code>Y16</code> 320&nbsp;×&nbsp;256 format over UVC. Opening that through DirectShow with RGB conversion off gives raw, pre-AGC frames at 60&nbsp;Hz with no serial commands at all. I record them to uncompressed 16-bit BigTIFF, since OpenCV won't put 16-bit gray in an AVI and BigTIFF has no 4&nbsp;GB cap.</p>
+    <div class="figrow n1"><figure><video src="thermal.mp4" poster="thermal.jpg" width="640" height="512" autoplay muted loop playsinline preload="metadata" aria-label="Raw thermal footage of an airliner passing overhead"></video><figcaption>Fig. 4 — An airliner pass in raw Boson frames, inferno colormap</figcaption></figure></div>
+    <p>Normal scenes sit in a narrow raw band, about 19,500 to 23,000 counts, and a jet engine stands well clear of it. That makes a fixed threshold (40,000 counts) a better detector than an adaptive one, which would happily lock onto the warmest patch of sky. The tracker takes the largest blob above the threshold rather than a global centroid, because with two hot objects in frame a centroid points at the empty sky between them.</p>
+
+    <h2><span>Pointing at aircraft</span><time datetime="2026-08-11">2026-08-11</time></h2>
+    <p>The tracker software is a small web app. It pulls nearby aircraft from the adsb.lol feed, shows them on a map, and slews the gimbal to whichever one you click. Modes are track, trim, auto (nearest aircraft), thermal and manual. A fresh thermal detection overrides the ADS-B solution, and with nothing hot in frame it falls back to the nearest aircraft. A slider takes out the feed's latency.</p>
+    <p>The control chain is position error into PID plus velocity feedforward, then a rate clamp and a trapezoidal rate limit of 3,333&nbsp;RPM/s, sent to the drives as speed commands. Targets outside the travel window are refused, never clipped.</p>
+
+    <h2><span>4K video</span><time datetime="2026-08-09">2026-08-09</time></h2>
+    <p>The ASI678MC isn't a UVC camera, so nothing off the shelf can see it. On the Jetson, the pipeline is RAW8 4K capture at 46.6&nbsp;fps with no drops, OpenCV debayer in 2–3&nbsp;ms a frame, hardware NVENC H.264, and fragmented MP4 over HTTP into the browser. On Windows, a small bridge runs the camera SDK, tone-maps the raw data and serves MJPEG to OBS. Doing the tone curve as one lookup table per channel took 39&nbsp;ms per 4K frame, against 131&nbsp;ms for the float version.</p>
+    <p>Two things that cost me time: the Jetson needs <code>usbfs_memory_mb</code> raised to 1000 or the camera drops frames at 394&nbsp;MB/s, and binning 2×2 on a color sensor sums across the Bayer quad and throws away the color. Capture full frame and downscale instead. With the network inside the control loop, the Jetson also ramps the motors to a stop by itself if gamepad updates stop for 0.35&nbsp;s.</p>
+
+    <h2><span>Motion daemon</span><time datetime="2026-11-05">2026-11-05</time></h2>
+    <p>I sheared one of the drives by running an axis into its hard stop at full current. Since then nothing talks to the motors directly. <code>mksd</code>, a motion daemon I wrote in Rust, owns the CAN bus, and every other program sends it velocity or position commands as JSON.</p>
+    <p>The drives have no position soft limits of their own, so <code>mksd</code> enforces them (elevation 0–180°, azimuth 0–320°) and brakes against the distance left with a √(2ad) approach. It homes each axis sensorlessly against its stop, and homing fails closed: an axis without a valid reference can't move. It polls the encoders at 200&nbsp;Hz and sets each drive's 300&nbsp;ms heartbeat, so if the link drops the motors stop on their own.</p>
+    <p>Chasing lag along the way, the drives turned out to be quick: about 5&nbsp;ms from command to motion and about 1&nbsp;ms to read the encoder. The real lag was my old 25&nbsp;Hz polling.</p>
+
+    <h2><span>The rebuild</span><time datetime="2026-11-04">2026-11-04</time></h2>
+    <p>The second gimbal is a printed housing around the same drives and harmonic reducers, built around a rigid base, a tripod mount and clean cabling: one USB cable to the laptop plus USB-PD power.</p>
+    <div class="figrow n2 even"><figure><img src="v2-parts.jpg" alt="Printed housing with a harmonic reducer and stepper on a desk" width="1400" height="1050" loading="lazy"><figcaption>Fig. 5 — Housing, reducer and drive</figcaption></figure><figure><img src="v2-housing.jpg" alt="The printed red housing" width="1050" height="1400" loading="lazy"><figcaption>Fig. 6 — Printed housing</figcaption></figure></div>
+    <div class="figrow n1"><figure class="tall"><video src="tripod.mp4" poster="tripod.jpg" width="540" height="960" autoplay muted loop playsinline preload="metadata" aria-label="The rebuilt tracker on a tripod slewing around the room, with its thermal view on the laptop"></video><figcaption>Fig. 7 — On the tripod, slewing to the 3D printer and back</figcaption></figure></div>
+
+    <h2><span>Lens driver</span><time datetime="2026-10-28">2026-10-28</time></h2>
+    <p>The zoom lens has DC motors for zoom, focus and iris and preset pots on zoom and focus, so I made a board for it: a XIAO RP2040, a TLV61046A boost from 5 to 8&nbsp;V, and three DRV8871 H-bridges, current-limited to about 0.36&nbsp;A each. Reading the lens's own pots closes the loop on focus and zoom. The board was cut in-house on my UV laser with the laser-isolated PCB process, and it passes a 33-point self check over USB.</p>
+    <div class="figrow n1"><figure class="tall"><img src="lens-driver.jpg" alt="Laser-isolation render of the lens driver board" width="914" height="914" loading="lazy"><figcaption>Fig. 8 — Lens driver, laser isolation render</figcaption></figure></div>
+<!-- build:project-notes -->
+
+<!-- /build:project-notes -->
+  </article>
+
+  <footer class="titleblock">
+    <div class="tb-cell tb-wide"><span>Title</span>Open Rocket Tracker</div>
+    <div class="tb-cell"><span>Drawn</span>C. Brown</div>
+    <div class="tb-cell"><span>Back</span><a href="/">cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Contact</span><a href="mailto:cooper@cooperbrown.org">cooper@cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Rev</span>2026-11</div>
+    <div class="tb-cell"><span>Section</span><a href="/projects/">Projects</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

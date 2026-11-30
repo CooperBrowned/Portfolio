@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carbon fiber over 3D-printed cores · Cooper Brown</title>
+  <!-- build:head -->
+  <meta name="description" content="Reinforcing 3D-printed UAV parts with a single layer of vacuum-bagged carbon fiber over ASA-Aero cores: infill, peel ply and surface finish lessons from test wings to a full airframe.">
+  <link rel="canonical" href="https://cooperbrown.org/notes/carbon-over-printed-cores/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Carbon fiber over 3D-printed cores · Cooper Brown">
+  <meta property="og:description" content="Reinforcing 3D-printed UAV parts with a single layer of vacuum-bagged carbon fiber over ASA-Aero cores: infill, peel ply and surface finish lessons from test wings to a full airframe.">
+  <meta property="og:url" content="https://cooperbrown.org/notes/carbon-over-printed-cores/">
+  <meta property="og:image" content="https://cooperbrown.org/notes/carbon-over-printed-cores/01.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Carbon fiber over 3D-printed cores", "description": "Reinforcing 3D-printed UAV parts with a single layer of vacuum-bagged carbon fiber over ASA-Aero cores: infill, peel ply and surface finish lessons from test wings to a full airframe.", "image": "https://cooperbrown.org/notes/carbon-over-printed-cores/01.jpg", "url": "https://cooperbrown.org/notes/carbon-over-printed-cores/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}, "datePublished": "2024-12-10"}</script>
+<!-- /build:head -->
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <a class="name" href="/">Cooper Brown</a>
+    <nav>
+      <a href="/notes/">← All notes</a>
+    </nav>
+  </header>
+
+  <article class="article">
+    <h1>Carbon fiber over 3D-printed cores</h1>
+  <!-- build:note-context -->
+    <p class="context"><span>Note</span><time datetime="2024-12-10">2024-12-10</time><span>Part of <a href="/projects/flying-wing/">Autonomous flying wing</a></span></p>
+<!-- /build:note-context -->
+
+    <h2><span>Project Overview</span><time datetime="2024-10-13">2024-10-13</time></h2>
+    <p>The goal of this project is to create a method of quickly and cheaply reinforcing 3D printed parts so they can be used in durable UAVs.</p>
+    <h2><span>Initial Experiments</span><time datetime="2024-10-18">2024-10-18</time></h2>
+    <p>I started more or less knowing I would want to use a single layer of carbon fiber, but I'd never fabricated any composites before, so I decided I would start making test parts until I was happy with the results I got to familiarize myself with the process. I ended up printing an airfoil section from Bambu Labs ASA-Aero and coating it with 2K 2x2 twill carbon fiber and Totalboat epoxy. Vacuum bagging was used to create a good surface finish and an ideal resin-to-carbon fiber ratio.</p>
+    <div class="figrow n1"><figure><img src="01.jpg" alt="" width="1400" height="1050" loading="lazy"><figcaption>Fig. 1</figcaption></figure></div>
+    <h2><span>First Wing Results</span><time datetime="2024-10-18">2024-10-18</time></h2>
+    <p>The first wing I made was a success, but had some very large flaws. The vacuum bagging worked flawlessly to create a very strong and lightweight part, but the surface finish was extremely rough due to the peel ply used. The 3D part didn't have enough infill to resist the forces of the vacuum bag and as a result it warped pretty severely.</p>
+    <div class="figrow n2"><figure><img src="02.jpg" alt="First wing attempt top view, the infill pattern is clearly visible which is not good" width="1400" height="1074" loading="lazy"><figcaption>Fig. 2 — First wing attempt top view, the infill pattern is clearly visible which is not good</figcaption></figure><figure><img src="03.jpg" alt="First wing attempt side view, notice the unacceptable warping" width="1400" height="1050" loading="lazy"><figcaption>Fig. 3 — First wing attempt side view, notice the unacceptable warping</figcaption></figure></div>
+    <h2><span>Second Wing Results</span><time datetime="2024-10-21">2024-10-21</time></h2>
+    <p>The second wing I made was even more of a success. I increased the infill density by 15% which barely increased the weight of the part but drastically increased the resistance to the vacuum bagging process. I also used a different peel ply which left a much smoother surface finish. The part was also post coated and sanded to further improve the surface finish.</p>
+    <div class="figrow n1"><figure><img src="04.jpg" alt="" width="1400" height="1050" loading="lazy"><figcaption>Fig. 4</figcaption></figure></div>
+    <h2><span>Full Airframe</span><time datetime="2024-12-10">2024-12-10</time></h2>
+    <p>I created a full carbon fiber drone, as designed in <a href="/projects/flying-wing/">Autonomous Drone Software</a>. The full airframe is extremely durable and roughly equivalent to the same airframe if it were printed in ABS.</p>
+    <div class="figrow n2"><figure><img src="05.jpg" alt="Parts of the drone during the clear coating step" width="1400" height="1050" loading="lazy"><figcaption>Fig. 5 — Parts of the drone during the clear coating step</figcaption></figure><figure><img src="06.jpg" alt="A 3D-printed jig was used to keep the fins stabilized during the joining process" width="1400" height="934" loading="lazy"><figcaption>Fig. 6 — A 3D-printed jig was used to keep the fins stabilized during the joining process</figcaption></figure></div>
+    <p>The surface finish is good and I am happy with the parts, but they are a lot of work to make properly.</p>
+    <div class="figrow n1"><figure><img src="07.jpg" alt="" width="1400" height="1050" loading="lazy"><figcaption>Fig. 7</figcaption></figure></div>
+  </article>
+
+  <footer class="titleblock">
+    <div class="tb-cell tb-wide"><span>Title</span>Carbon fiber over 3D-printed cores</div>
+    <div class="tb-cell"><span>Drawn</span>C. Brown</div>
+    <div class="tb-cell"><span>Back</span><a href="/">cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Contact</span><a href="mailto:cooper@cooperbrown.org">cooper@cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Rev</span>2024-12</div>
+    <div class="tb-cell"><span>Section</span><a href="/notes/">Notes</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

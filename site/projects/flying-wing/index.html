@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autonomous flying wing · Cooper Brown</title>
+  <!-- build:head -->
+  <meta name="description" content="Designing a low-cost autonomous sUAS testbed, from a flying wing to an inverted V-tail carbon fiber airframe, with FluidX3D and XFLR5 analysis.">
+  <link rel="canonical" href="https://cooperbrown.org/projects/flying-wing/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Autonomous flying wing · Cooper Brown">
+  <meta property="og:description" content="Designing a low-cost autonomous sUAS testbed, from a flying wing to an inverted V-tail carbon fiber airframe, with FluidX3D and XFLR5 analysis.">
+  <meta property="og:url" content="https://cooperbrown.org/projects/flying-wing/">
+  <meta property="og:image" content="https://cooperbrown.org/projects/flying-wing/01.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Autonomous flying wing", "description": "Designing a low-cost autonomous sUAS testbed, from a flying wing to an inverted V-tail carbon fiber airframe, with FluidX3D and XFLR5 analysis.", "image": "https://cooperbrown.org/projects/flying-wing/01.jpg", "url": "https://cooperbrown.org/projects/flying-wing/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}}</script>
+<!-- /build:head -->
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <a class="name" href="/">Cooper Brown</a>
+    <nav>
+      <a href="/projects/">← All projects</a>
+    </nav>
+  </header>
+
+  <article class="article">
+    <h1>Autonomous flying wing</h1>
+
+    <h2><span>Project Overview</span><time datetime="2024-12-22">2024-12-22</time></h2>
+    <p>The goal of this project is to create a flying testbed that can be easily and cheaply produced with minimal experience. The testbed should be easy to fly, must be autonomous, and must be capable of transmitting imagery back to a ground station. Additionally, it must be able to communicate with a second UAV to distribute tasking and allow for more reliable relaying of imagery to a ground station.</p>
+    <h2><span>First Airframe</span><time datetime="2024-08-10">2024-08-10</time></h2>
+    <p>As a first attempt to create a 3D printed flying wing, I fabricated of the publicly available model provided by Oliver FPV. The model was printed in ABS and assembled with a carbon fiber wing spar to provide rigidity. A Matek f405 FC and recommended powertrain were also used.</p>
+    <div class="figrow n2"><figure><img src="01.jpg" alt="Electronics used on the first flight" width="1280" height="1243" loading="lazy"><figcaption>Fig. 1 — Electronics used on the first flight</figcaption></figure><figure><img src="02.jpg" alt="Post-first flight teardown" width="1267" height="712" loading="lazy"><figcaption>Fig. 2 — Post-first flight teardown</figcaption></figure></div>
+    <h2><span>Custom Design</span><time datetime="2024-09-12">2024-09-12</time></h2>
+    <p>With the need for a more bespoke solution to the durability problem evident, I designed a larger flying wing from scratch using Fusion360. I 3D printed the wing in Bambu Labs' ASA Aero, then coated with fiberglass and epoxy to vastly increase it's strength.</p>
+    <div class="figrow n2"><figure><img src="03.jpg" alt="" width="1400" height="898" loading="lazy"><figcaption>Fig. 3</figcaption></figure><figure><img src="04.jpg" alt="Analysis was done using Fusion360 FEA, FluidX3D, and Xflr5" width="1400" height="815" loading="lazy"><figcaption>Fig. 4 — Analysis was done using Fusion360 FEA, FluidX3D, and Xflr5</figcaption></figure></div>
+    <div class="figrow n1"><figure><img src="05.jpg" alt="The custom vehicle with fiberglass coating and electronics installed" width="711" height="699" loading="lazy"><figcaption>Fig. 5 — The custom vehicle with fiberglass coating and electronics installed</figcaption></figure></div>
+    <p>Due to an improperly secured battery which fell back during launch, the UAV became unstable and crashed shortly after takeoff.</p>
+    <h2><span>Second Attempt</span><time datetime="2024-11-27">2024-11-27</time></h2>
+    <p>The second design has been reconfigured greatly, it is now a more traditional inverted v-tail drone constructed from carbon fiber (construction process outlined in <a href="/notes/carbon-over-printed-cores/">Invincible Aerostructures</a>). Much more design work was put into this drone, especially flight analysis.</p>
+    <div class="figrow n1"><figure><img src="06.jpg" alt="Xflr5 analysis" width="1400" height="1185" loading="lazy"><figcaption>Fig. 6 — Xflr5 analysis</figcaption></figure></div>
+<!-- build:project-notes -->
+    <h2><span>Notes from this project</span></h2>
+    <ul class="notes-list">
+      <li>
+        <time datetime="2024-12-10">2024-12-10</time>
+        <div><h3><a href="/notes/carbon-over-printed-cores/">Carbon fiber over 3D-printed cores</a></h3><p>Vacuum-bagging 2K twill carbon over ASA-Aero cores for crash-tolerant UAV airframes, and what changed between the first and second wing.</p></div>
+      </li>
+    </ul>
+<!-- /build:project-notes -->
+  </article>
+
+  <footer class="titleblock">
+    <div class="tb-cell tb-wide"><span>Title</span>Autonomous flying wing</div>
+    <div class="tb-cell"><span>Drawn</span>C. Brown</div>
+    <div class="tb-cell"><span>Back</span><a href="/">cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Contact</span><a href="mailto:cooper@cooperbrown.org">cooper@cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Rev</span>2024-11</div>
+    <div class="tb-cell"><span>Section</span><a href="/projects/">Projects</a></div>
+  </footer>
+
+</div>
+</body>
+</html>
