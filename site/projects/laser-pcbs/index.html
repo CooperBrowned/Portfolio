@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laser-isolated PCBs · Cooper Brown</title>
+  <!-- build:head -->
+  <meta name="description" content="Laser isolation PCB with a UV galvo laser: real settings, 0.10 mm isolation, camera alignment to copper fiducials, stencil cut in-house, hotplate reflow.">
+  <link rel="canonical" href="https://cooperbrown.org/projects/laser-pcbs/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Laser-isolated PCBs · Cooper Brown">
+  <meta property="og:description" content="Laser isolation PCB with a UV galvo laser: real settings, 0.10 mm isolation, camera alignment to copper fiducials, stencil cut in-house, hotplate reflow.">
+  <meta property="og:url" content="https://cooperbrown.org/projects/laser-pcbs/">
+  <meta property="og:image" content="https://cooperbrown.org/projects/laser-pcbs/laser-copper.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Laser-isolated PCBs", "description": "Laser isolation PCB with a UV galvo laser: real settings, 0.10 mm isolation, camera alignment to copper fiducials, stencil cut in-house, hotplate reflow.", "image": "https://cooperbrown.org/projects/laser-pcbs/laser-copper.jpg", "url": "https://cooperbrown.org/projects/laser-pcbs/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}}</script>
+<!-- /build:head -->
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <a class="name" href="/">Cooper Brown</a>
+    <nav>
+      <a href="/projects/">← All projects</a>
+    </nav>
+  </header>
+
+  <!-- Hand-written page. Media from source-media/laser-pcbs/, the Modular PCBs vault log and the Lens Driver v2 build footage. -->
+  <article class="article">
+    <h1>Laser-isolated PCBs</h1>
+
+    <p class="lede">I make my own two-layer boards by cutting the circuit out of a standard blank with a UV laser. Every blank is the same: ground pour on both sides, tied together by vias on a 0.1" grid. The laser finds the board from copper fiducials with its own cameras, cuts isolation gaps down to 0.10&nbsp;mm, opens the solder mask over the pads, and cuts the paste stencil too.</p>
+    <div class="figrow n1"><figure><video src="laser-copper.mp4" poster="laser-copper.jpg" width="800" height="600" autoplay muted loop playsinline preload="metadata" aria-label="Sped-up video of the UV laser cutting traces on a green PCB blank"></video><figcaption>Fig. 1 — The front copper of the Lens Driver v2 being cut, 21&nbsp;minutes sped up</figcaption></figure></div>
+
+    <h2><span>The blanks</span><time datetime="2026-11-13">2026-11-13</time></h2>
+    <p>A blank is a 2-layer, 1.6&nbsp;mm FR-4 board covered in GND copper on both sides, with GND stitching vias (0.6&nbsp;mm pad, 0.3&nbsp;mm drill) on a 2.54&nbsp;mm grid and four M3 holes. It comes in three sizes: S is 45.72&nbsp;mm square, M is 45.72&nbsp;×&nbsp;88.9&nbsp;mm and L is 88.9&nbsp;mm square. The outlines and hole spacings sit on the same 0.1" grid as the vias. I order a stack of them from PCBWay once, at $5 per design for five of each, and every circuit after that gets made at home.</p>
+    <p>A new board starts as a copy of the blank's KiCad project. Parts go on the front, routing stays on the grid, and the grid vias are the layer hops. Anything that isn't GND gets isolated out of the pour. Vias that carry a signal get an isolation ring, and every other via stays as GND stitching.</p>
+    <p>Rev&nbsp;2 of the blanks added a pocket in each corner, on both sides. Each one has the mounting hole, a copper/FR4 X-corner fiducial, and a patch of plain copper under the mask where the laser burns its own target. The top-left pocket also gets a gold F or B key, which gives both the rotation and the side. The middle of every edge stays free for connectors.</p>
+    <div class="figrow n2"><figure><img src="blank-s.jpg" alt="Render of the Rev 2 S blank: green board with a via grid, corner pockets and a label strip" width="900" height="900" loading="lazy"><figcaption>Fig. 2 — Rev&nbsp;2 S blank, front</figcaption></figure><figure><img src="pocket.jpg" alt="Close-up render of a corner pocket with the mounting hole, laser target, checker fiducial and F key" width="700" height="700" loading="lazy"><figcaption>Fig. 3 — Corner pocket: hole, laser target, X-corner fiducial, F key</figcaption></figure></div>
+
+    <h2><span>Isolation settings</span><time datetime="2026-11-15">2026-11-15</time></h2>
+    <p>The laser is an xTool F2 Ultra UV: 5&nbsp;W at 355&nbsp;nm on a galvo. I started in xTool Studio with a sweep on an L blank, changing one thing at a time from a standard setting: speed at constant dose, total dose, lines/cm, pulse frequency and beam compensation. Speed, lines/cm and frequency didn't clearly help or hurt. A beam compensation of 0.05–0.06&nbsp;mm gave a basically perfect 0.3&nbsp;mm trace. A separate cut pass around each channel did nothing, so it went.</p>
+    <p>Then passes alone, from 20 to 50. The channels go from copper-coloured to grey FR4 at about 35 passes. On a real board, 35 didn't quite break through on some raised patches and towards the edges, so it went to 40, and then to 45 after the SN02 Lens Driver.</p>
+    <div class="figrow n1"><figure><img src="sweep.jpg" alt="Seven laser-isolated test traces between rows of vias, labelled P20 to P50" width="1400" height="786" loading="lazy"><figcaption>Fig. 4 — Passes sweep, P20 (top) to P50: 0.3&nbsp;mm traces with 0.3&nbsp;mm isolation</figcaption></figure></div>
+    <p>These are the settings that stuck. Everything runs at 100&nbsp;% power, 300 lines/cm and 40&nbsp;kHz, with Studio's outline tracing and kerf offset turned off. The beam compensation is drawn into the artwork instead.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Copper</th><td>1000&nbsp;mm/s, 45 passes, cross hatch at 45° incremental, beam comp 0.05&nbsp;mm</td></tr>
+        <tr><th>Pad openings</th><td>1000&nbsp;mm/s, 4 passes, no cross hatch, 45°. Takes the mask off and leaves the copper</td></tr>
+        <tr><th>Labels</th><td>2000&nbsp;mm/s, 1 pass, no cross hatch. Marks the solder mask</td></tr>
+        <tr><th>Design rule</th><td>0.3&nbsp;mm trace, 0.3&nbsp;mm isolation, down the middle of a channel between via rows. 0.15&nbsp;/&nbsp;0.15 where a part needs it</td></tr>
+        <tr><th>Focus</th><td>Z&nbsp;≈&nbsp;7.8–8.1 on a 1.6&nbsp;mm board</td></tr>
+      </tbody>
+    </table>
+    <p>The pad openings took a few tries. My first setting, 15 passes with cross hatch, badly overbaked the copper. Three passes didn't quite clear the mask everywhere, and that hurt soldering. Four does it. Keep traces clear of the grid vias too: a via touching a trace connects it straight to the back copper.</p>
+
+    <h2><span>Measuring the copper</span><time datetime="2026-11-15">2026-11-15</time></h2>
+    <p>A microscope shows you the solder mask, not the copper under it. The mask burns back further than the copper does, so optical widths under-read the copper by about 25&nbsp;µm per edge. So I measure it electrically, with 4-wire (Kelvin) resistance on long snaking traces. A plain 2-wire reading on the meter's ohms range doesn't work, because contact resistance swamps a trace this small.</p>
+    <p>The coupon is an L blank with ten snakes, each 134.62&nbsp;mm between its sense taps with the same six square corners. Six of them sweep trace width from 0.15 to 1.00&nbsp;mm at a 0.30&nbsp;mm gap, and the rest sweep the gap from 0.10 to 0.25&nbsp;mm next to a 0.30&nbsp;mm trace. Each snake ends in clamp tabs for the supply and round pads for the meter. I run 0.5&nbsp;A of constant current through each one and read millivolts across the taps.</p>
+    <p>Fitting R&nbsp;=&nbsp;(ρ/t)·(L/(W&nbsp;−&nbsp;Δw)&nbsp;−&nbsp;0.44&nbsp;×&nbsp;corners) across the width series gives the copper thickness and the width the laser takes in one go: 37.4&nbsp;µm of copper, and traces about 15&nbsp;µm narrower than drawn, about 8&nbsp;µm per edge beyond the beam comp. Every gap down to 0.10&nbsp;mm read open to GND. The 0.30&nbsp;mm trace next to each gap read the same whatever the gap, so narrow gaps neither short nor eat into the trace. The 0.15&nbsp;mm trace was continuous and sat right on the fit. Under the macro lens there were no slivers, bridges or pinch-offs, and the corners were clean.</p>
+    <div class="figrow n2 even"><figure><img src="coupon.jpg" alt="An L test board with three snaking traces wired to a supply with alligator clips" width="1400" height="1050" loading="lazy"><figcaption>Fig. 5 — The first resistance coupon: three Kelvin snakes wired for 4-wire</figcaption></figure><figure><img src="micro.jpg" alt="Macro photo of a 0.10 mm isolation gap and a 0.15 mm trace between vias" width="1400" height="1050" loading="lazy"><figcaption>Fig. 6 — 0.10&nbsp;mm gap (top) and 0.15&nbsp;mm trace, 4.4&nbsp;µm/px</figcaption></figure></div>
+    <p>The edges in Fig.&nbsp;6 have a small staircase, a jog every 1.5&nbsp;mm. That turned out to be Studio's raster fill. It snaps fills to a machine-aligned grid of 33.3&nbsp;µm lines, and that board sat 1.27° off square on the bed, so each edge slowly crosses the scan lines. It's one scan line high and cosmetic for anything I build. Setting the board down roughly square spreads the jogs out: at 0.2° there's one every 9.5&nbsp;mm.</p>
+
+    <h2><span>Sending the G-code myself</span><time datetime="2026-11-17">2026-11-17</time></h2>
+    <p>That first coupon took 4&nbsp;h&nbsp;21&nbsp;min in Studio, and 86&nbsp;% of it was the raster sweeping over copper with the laser off. Vector paths go wrong in a different way. Studio runs all the passes of one loop back to back, re-sorts the loops itself and merges layers with the same settings, so a short loop gets all its laps in about 10&nbsp;ms on one spot. That's fine for normal jobs and wrong for multi-pass ablation, where the time between passes matters.</p>
+    <p>So copper jobs go to the laser straight from my own tools. A Python script takes the KiCad board and writes G-code for each side, and a small client uploads it the same way Studio does, over a TLS WebSocket with the guest login. The job then waits for the start button.</p>
+    <p>The recipe that won I call Serpentine: 90 raster passes at 22.5&nbsp;+&nbsp;45n°, 1000&nbsp;mm/s. Each stroke stops 30&nbsp;µm short of the channel edge, and all the strokes in a channel are joined laser-on into one zigzag, sent as a raster block. A raster block costs about 0.66&nbsp;ms per laser switch-on rather than per move, so a 10&nbsp;mm 0.3/0.3 test trace takes 23&nbsp;s instead of 68&nbsp;s, with clean corners and ends. The whole L coupon ran in 51:46. Every gap down to 0.10&nbsp;mm isolates, and this board's copper fit came out at 34.0&nbsp;µm. The traces came out about 53&nbsp;µm wider than drawn at 0.06&nbsp;mm beam comp, roughly 25&nbsp;µm per edge, which matches the 30&nbsp;µm stroke inset.</p>
+    <div class="figrow n1"><figure><img src="turns.jpg" alt="Grid of macro photos of U-turns in laser-isolated traces of different widths and gaps" width="1400" height="713" loading="lazy"><figcaption>Fig. 7 — Serpentine U-turns: width series (top), gap series (bottom), 0.5&nbsp;mm scale bars</figcaption></figure></div>
+    <p>Two things not to do. Contour loops traced around each channel ran faster, 16–18&nbsp;s on the test trace, but charred the corners and both trace ends. And vector paths with laser-off moves, or thousands of sharp reversals, hang the laser after it finishes burning. Every one of those needed a power cycle.</p>
+
+    <h2><span>Camera alignment</span><time datetime="2026-11-20">2026-11-20</time></h2>
+    <p>The isolation has to land around 0.6&nbsp;mm via pads with 0.3&nbsp;mm channels, so placement matters. Studio's camera positioning is advertised at 0.2&nbsp;mm, which isn't enough, and it has no fiducial correction for this machine. Studio does save its camera photos to disk, so my first version fitted the via grid in the bed photo: 933 of 991 vias on an L board. Averaged over that many vias the board centre was stable to about ±2&nbsp;µm, but the fit had up to ±80&nbsp;µm of systematic error. Worse, the fill light reflects off the glossy mask in a band across the board, and in that band the vias show up as highlights shifted off their centres. That was a dead end.</p>
+    <p>What works is to let the laser mark where it actually fires, then measure that against the board. Each Rev&nbsp;2 pocket has a copper/FR4 X-corner fiducial. The crossing point is found from edges, so glare that brightens the copper doesn't move it, and copper is registered to the drill data (PCBWay holds hole position to ±0.075&nbsp;mm) where silkscreen is only ±0.1–0.2&nbsp;mm. Under the microscope, the fiducials sit within 10&nbsp;µm of where the vias say they should be (±25&nbsp;µm at any one corner).</p>
+    <p>Every burn goes the same way. The camera finds the board from its four fiducials, the laser burns two small X-corners on a diagonal pair of laser targets, the camera photographs them, and the difference between where they landed and where they were aimed corrects the job before it's sent. On the Lens Driver v2, the marks landed 5–26&nbsp;µm off in x and 21–67&nbsp;µm off in y before correction. My first uncorrected mark test, on a Rev&nbsp;1 blank, was 0.1–0.47&nbsp;mm off.</p>
+    <div class="figrow n1"><figure><img src="fiducials.jpg" alt="Four burned X-corner marks seen through the laser's camera, each with a cross at its aim point" width="1280" height="320" loading="lazy"><figcaption>Fig. 8 — Burned X-corners in the laser's own camera, × = where each was aimed</figcaption></figure></div>
+    <p>I also built my own camera-to-laser calibration, independent of the factory one: a 7&nbsp;×&nbsp;7 grid of burned X-corners, mapped from raw camera pixels to laser millimetres for both cameras. It showed the laser writes about 0.19&nbsp;% large, so 1&nbsp;mm of G-code makes 1.0019&nbsp;mm.</p>
+    <p>Focus is forgiving. Best focus on a 1.6&nbsp;mm board is Z&nbsp;≈&nbsp;7.8–8.1, and the spot only grows about 14&nbsp;µm per mm away from it, from about 37&nbsp;µm at best to 40&nbsp;µm at ±1&nbsp;mm. Position is not forgiving. The marks walk about 75&nbsp;µm in x and 128&nbsp;µm in y per mm of head Z, and the whole head tilts about 7.5&nbsp;arcmin between Z&nbsp;5 and Z&nbsp;9, with hysteresis. So a calibration or a fiducial measurement only holds at the Z it was made at, the fiducials get re-burned every run, and every photo and burn happens at a Z reached from below. The upload tool refuses anything else.</p>
+    <div class="figrow n1"><figure><img src="z-shift.jpg" alt="Two plots of laser mark position against head Z, both falling in a straight line" width="1400" height="662" loading="lazy"><figcaption>Fig. 9 — Marks move with head Z: about −75&nbsp;µm/mm in x and −128&nbsp;µm/mm in y</figcaption></figure></div>
+
+    <h2><span>Paste stencil</span><time datetime="2026-11-18">2026-11-18</time></h2>
+    <p>The stencil is 0.1&nbsp;mm 304 stainless, cut on the same laser. It broke through at about 390 passes of a 0.2&nbsp;mm ring raster at 1000&nbsp;mm/s and 300 lines/cm, and I ran 500. The first Lens Driver stencil took about 62&nbsp;min: 45 for the apertures and 18 for the outline. About 40&nbsp;% of that was per-move and switch-on overhead, and a 0.2&nbsp;mm ring removes about three times more steel than a cut needs, so there's plenty of time to win back.</p>
+    <div class="figrow n1"><figure><video src="stencil-cut.mp4" poster="stencil-cut.jpg" width="800" height="600" autoplay muted loop playsinline preload="metadata" aria-label="Sped-up video of the laser cutting stencil apertures in stainless sheet held in a frame"></video><figcaption>Fig. 10 — Cutting the v2 stencil in 0.1&nbsp;mm stainless, 7&nbsp;minutes sped up</figcaption></figure></div>
+    <p>The board sits in a stencil jig. Paste goes on with a stiff 46–47&nbsp;mm blade at 45–60°, in one firm stroke that scrapes the stencil clean, and then the clamp lifts straight up. Paste lands on every pad, including the 2.6&nbsp;×&nbsp;3.1&nbsp;mm windows over the DRV8871 thermal pads.</p>
+    <div class="figrow n1"><figure class="tall"><img src="jig.jpg" alt="Laser-cut SN02 board sitting in a purple stencil jig" width="1260" height="1400" loading="lazy"><figcaption>Fig. 11 — SN02 in the stencil jig</figcaption></figure></div>
+
+    <h2><span>Reflow</span><time datetime="2026-11-19">2026-11-19</time></h2>
+    <p>The paste is Wonderway Sn63/Pb37 T4 no-clean, which melts at 183&nbsp;°C. Parts go on with tweezers, set straight down without sliding, since reflow self-centres anything within about a quarter of a pad. The board then goes on a Soiiw 350&nbsp;W, 100&nbsp;×&nbsp;100&nbsp;mm constant-temperature hotplate set to 150&nbsp;°C. Once it reads 150 it soaks for 60–90&nbsp;s, then the setpoint goes to 235&nbsp;°C for the peak. The target is 210–225&nbsp;°C at the board with 30–60&nbsp;s above 183. I judge it by eye: the paste goes from dull grey to shiny, and I give it 15–30&nbsp;s more after the last joint (the driver thermal pads) turns. Then it cools without being bumped or blown on.</p>
+    <div class="figrow n1"><figure><video src="reflow.mp4" poster="reflow.jpg" width="800" height="600" autoplay muted loop playsinline preload="metadata" aria-label="Sped-up video of a populated board on a hotplate with its temperature readout climbing"></video><figcaption>Fig. 12 — Reflow on the hotplate, about 4&nbsp;minutes sped up</figcaption></figure></div>
+    <p>On SN02 everything went on the hotplate except the XIAO module, which got hand-soldered afterwards with flux, since the hotplate re-melts the XIAO's own parts and USB-C dev boards aren't rated for it. After reflow comes a microscope check for bridges on the 1.27&nbsp;mm DRV8871 pins and the SOT-23-6.</p>
+
+    <h2><span>Testing</span><time datetime="2026-11-23">2026-11-23</time></h2>
+    <p>Before the first USB plug-in, eight resistance checks with the board unpowered catch the faults that would kill something at power-on: +5&nbsp;V and the 8&nbsp;V motor rail to GND, the boost switch node, the feedback divider (a short there would let the boost run up to its ~30&nbsp;V maximum) and the XIAO's 3.3&nbsp;V. Then the first plug-in: idle current well under 100&nbsp;mA, nothing warm after 5–10&nbsp;s, and the motor rail at 7.9–8.0&nbsp;V.</p>
+    <p>After flashing MicroPython, a self-check script on the XIAO tests what it can see by itself. Every pin has to follow its own pull-up and pull-down, no two of its 11 pins can be bridged, and all six motor inputs have to show the DRV8871's internal pull-down. That last one proves the module joint, the trace, the vias and the driver's pin joint in one go. The v2 board passed 33 of 33. The driver outputs can't feed back to the XIAO, so those get the meter: all three channels cycle forward, off and reverse while I measure each pair at the motor connector.</p>
+
+    <h2><span>Example: the Lens Driver</span><time datetime="2026-11-23">2026-11-23</time></h2>
+    <p>The first real board made this way drives the iris, focus and zoom motors of the Computar zoom lens on my <a href="/projects/open-rocket-tracker/">rocket tracker</a> over USB-C. It's a XIAO RP2040, a TLV61046A boost from 5 to 7.95&nbsp;V, and three DRV8871 H-bridges: 18 parts, all SMD on the front of an S blank.</p>
+    <p>SN02 was cut on a Rev&nbsp;1 blank, which has no fiducials, so I burned X-corners into four free GND cells and aligned to those. The v2 board went on a Rev&nbsp;2 blank and got more margin against solder bridges. The GND pour stands 0.5&nbsp;mm off all non-GND copper (0.25 on SN02), every trace is at least 0.4&nbsp;mm from other-net copper, there's no front copper under the XIAO, and the 48 grid vias within 0.45&nbsp;mm of another net's pad are left floating, so a bridge onto one shorts nothing. The front channels are 0.5&nbsp;mm and the back ones 0.30&nbsp;mm. After the copper burn and a wash in an ultrasonic bath, the front got a fresh coat of UV-curing solder mask ink, and the laser then opened the pads through it, along with the part outlines and the title. The pad setting was tuned on the fab's mask, so it gets tried on a corner pad of a new coat first. Laser time came to about 26&nbsp;min for the board, plus two short cleanup jobs on spots of leftover copper.</p>
+    <div class="figrow n2"><figure><img src="sn02.jpg" alt="Lens Driver SN02 bare board: laser-cut traces and pads on a green blank" width="1400" height="1400" loading="lazy"><figcaption>Fig. 13 — SN02 off the laser</figcaption></figure><figure><img src="v2.jpg" alt="Assembled Lens Driver v2 with a XIAO RP2040, three driver chips and two JST connectors" width="1400" height="1400" loading="lazy"><figcaption>Fig. 14 — Lens Driver v2, assembled</figcaption></figure></div>
+
+    <h2><span>Lessons</span></h2>
+    <p>Measure copper with a 4-wire coupon, not a camera. The mask edge isn't the copper edge.</p>
+    <p>Pass counts that clear a test strip in the middle of the bed may not clear raised patches or the edges. Big copper (pads, tabs) also clears last, probably because it pulls the heat away.</p>
+    <p>Studio is the wrong tool for multi-pass ablation. Once the laser takes my own G-code, the job order, the timing between passes and the run time are all mine.</p>
+    <p>On this laser, jobs uploaded with auto-start run the motion but never fire, so every job needs the button. Z moves have to go inside the burn blocks, the way xTool's own files do it, or they don't sync with the marking.</p>
+    <p>Glare beats any alignment that depends on how a via looks. Copper/FR4 edges don't care.</p>
+    <p>Don't rework a castellated module's pins by hand if you can help it. Touching up one XIAO pin on SN02 shorted its 3.3&nbsp;V to GND. Solder the module last and carefully, or put it on headers.</p>
+<!-- build:project-notes -->
+
+<!-- /build:project-notes -->
+  </article>
+
+  <footer class="titleblock">
+    <div class="tb-cell tb-wide"><span>Title</span>Laser-isolated PCBs</div>
+    <div class="tb-cell"><span>Drawn</span>C. Brown</div>
+    <div class="tb-cell"><span>Back</span><a href="/">cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Contact</span><a href="mailto:cooper@cooperbrown.org">cooper@cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Rev</span>2026-11</div>
+    <div class="tb-cell"><span>Section</span><a href="/projects/">Projects</a></div>
+  </footer>
+
+</div>
+</body>
+</html>
