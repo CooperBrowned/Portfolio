@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UV laser PCB isolation settings and pass sweep · Cooper Brown</title>
+  <!-- build:head -->
+  <meta name="description" content="UV laser PCB isolation settings for an xTool F2 Ultra UV: one-factor sweep, a 20 to 50 pass ladder, beam comp, pad openings and labels, with measured widths.">
+  <link rel="canonical" href="https://cooperbrown.org/notes/uv-laser-pcb-isolation-settings/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="UV laser PCB isolation settings and pass sweep · Cooper Brown">
+  <meta property="og:description" content="UV laser PCB isolation settings for an xTool F2 Ultra UV: one-factor sweep, a 20 to 50 pass ladder, beam comp, pad openings and labels, with measured widths.">
+  <meta property="og:url" content="https://cooperbrown.org/notes/uv-laser-pcb-isolation-settings/">
+  <meta property="og:image" content="https://cooperbrown.org/notes/uv-laser-pcb-isolation-settings/sweep.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "UV laser PCB isolation settings and pass sweep", "description": "UV laser PCB isolation settings for an xTool F2 Ultra UV: one-factor sweep, a 20 to 50 pass ladder, beam comp, pad openings and labels, with measured widths.", "image": "https://cooperbrown.org/notes/uv-laser-pcb-isolation-settings/sweep.jpg", "url": "https://cooperbrown.org/notes/uv-laser-pcb-isolation-settings/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}, "datePublished": "2026-11-15"}</script>
+<!-- /build:head -->
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <a class="name" href="/">Cooper Brown</a>
+    <nav>
+      <a href="/notes/">← All notes</a>
+    </nav>
+  </header>
+
+  <article class="article">
+    <h1>UV laser PCB isolation settings and pass sweep</h1>
+  <!-- build:note-context -->
+    <p class="context"><span>Note</span><time datetime="2026-11-15">2026-11-15</time><span>Part of <a href="/projects/laser-pcbs/">Laser-isolated PCBs</a></span></p>
+<!-- /build:note-context -->
+
+    <p class="lede">These are the first tests behind my <a href="/projects/laser-pcbs/">laser-isolated PCBs</a>: cutting isolation channels through the solder mask and 1&nbsp;oz copper of a ground-pour blank on an xTool F2 Ultra UV (5&nbsp;W, 355&nbsp;nm). It covers the one-factor sweep, the pass ladder, and the pad-opening and label settings that came out of it.</p>
+
+    <h2><span>Setup</span><time datetime="2026-11-11">2026-11-11</time></h2>
+    <p>All of this was on an L blank: 88.9&nbsp;mm square, GND pour on both sides, vias with 0.6&nbsp;mm pads and 0.3&nbsp;mm drills on a 2.54&nbsp;mm grid. Each test trace is 0.3&nbsp;mm wide with 0.3&nbsp;mm of isolation, run down the middle of a channel between two via rows, which leaves about 0.45&nbsp;mm of copper between the channel and the nearest via pad. These early jobs were generated in Python as xTool Studio projects. Outline tracing and Studio's kerf offset were off for everything, and beam compensation was drawn into the artwork instead.</p>
+
+    <h2><span>Round 1: cut pass or not</span><time datetime="2026-11-11">2026-11-11</time></h2>
+    <p>One trace with 1.5&nbsp;mm round pads, made two ways: (A) a plain engrave fill shrunk by the beam radius, and (B) a cut pass tracing both channel edges, then a fill inset one more beam width. Both at 100&nbsp;% power, 1000&nbsp;mm/s, 50 passes, 300 lines/cm, 40&nbsp;kHz, cross hatch at 45° incremental. Both worked decently. The cut pass didn't help, so it was dropped.</p>
+
+    <h2><span>Round 2: one-factor sweep</span><time datetime="2026-11-12">2026-11-12</time></h2>
+    <p>17 traces, each changing one thing from the standard setting. Speed rows hold the dose constant (50 passes per 1000&nbsp;mm/s); dose rows scale passes at 1000&nbsp;mm/s.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Standard</th><td>100&nbsp;% power, 1000&nbsp;mm/s, 50 passes, 300 lines/cm, 40&nbsp;kHz, beam comp 0.03&nbsp;mm, cross hatch 45° incremental</td></tr>
+        <tr><th>Speed</th><td>100 / 300 / 3000 / 10000&nbsp;mm/s at 5 / 15 / 150 / 500 passes</td></tr>
+        <tr><th>Dose</th><td>15 / 30 / 75 / 150 passes (0.3× to 3×)</td></tr>
+        <tr><th>Lines/cm</th><td>100 and 1000</td></tr>
+        <tr><th>Frequency</th><td>80 and 150&nbsp;kHz</td></tr>
+        <tr><th>Beam comp</th><td>0, 0.06 and 0.12&nbsp;mm</td></tr>
+        <tr><th>Pad openings</th><td>Standard settings at 15 passes</td></tr>
+        <tr><th>Labels</th><td>Standard settings at 1 pass</td></tr>
+      </tbody>
+    </table>
+    <p>Results: beam comp around 0.05–0.06&nbsp;mm gave a basically perfect 0.3&nbsp;mm trace and outline. Speed at constant dose, lines/cm and frequency didn't clearly help or hurt. The labels at 1000&nbsp;mm/s with cross hatch cut a little too deep.</p>
+
+    <h2><span>Round 3: the pass ladder</span><time datetime="2026-11-12">2026-11-12</time></h2>
+    <p>Passes only, from 20 to 50, at 1000&nbsp;mm/s with beam comp 0.05&nbsp;mm and everything else standard. I measured the green mask strip left on each trace from two photos of the same area, one rotated 180° to cancel lighting bias, scaled from about 100 vias per photo (about 8.0&nbsp;µm per pixel), with about 80 cross-sections per trace. Read the widths as ±10&nbsp;µm.</p>
+    <div class="figrow n1"><figure><img src="sweep.jpg" alt="Seven laser-isolated test traces between rows of vias, labelled P20 to P50" width="1400" height="786" loading="lazy"><figcaption>Fig. 1 — P20 (top) to P50: the channels go from copper-coloured to grey FR4</figcaption></figure></div>
+    <table class="spec">
+      <tbody>
+        <tr><th>Passes</th><td>Mask strip width · spread along trace (1σ) · each channel · channel looks</td></tr>
+        <tr><th>20</th><td>0.287&nbsp;mm · 0.012 · 0.322 · copper</td></tr>
+        <tr><th>25</th><td>0.264&nbsp;mm · 0.009 · 0.344 · copper</td></tr>
+        <tr><th>30</th><td>0.240&nbsp;mm · 0.008 · 0.368 · copper and grey</td></tr>
+        <tr><th>35</th><td>0.227&nbsp;mm · 0.018 · 0.384 · grey FR4</td></tr>
+        <tr><th>40</th><td>0.243&nbsp;mm · 0.021 · 0.372 · grey</td></tr>
+        <tr><th>45</th><td>0.250&nbsp;mm · 0.014 · 0.364 · grey</td></tr>
+        <tr><th>50</th><td>0.232&nbsp;mm · 0.010 · 0.379 · grey</td></tr>
+      </tbody>
+    </table>
+    <p>Up to 30 passes, each extra 5 passes took about 12&nbsp;µm more off each edge, and from 30 up the strip levelled out at 0.23–0.25&nbsp;mm. Don't trust those optical widths for the copper, though. The mask burns back further than the copper does, and the <a href="/notes/laser-pcb-kelvin-trace-testing/">4-wire tests</a> showed the mask strip under-reads the copper by about 25&nbsp;µm per edge.</p>
+    <p>35 passes looked clear to FR4 here, but on a full board it didn't quite break through on some raised patches and towards the edges. 40 was good across the board with minimal char, and after the first real board I went to 45.</p>
+
+    <h2><span>Pad openings and labels</span><time datetime="2026-11-15">2026-11-15</time></h2>
+    <p>Pad openings take the mask off and leave the copper. The sweep's 15 passes with cross hatch badly overbaked the copper pads. 3 passes without cross hatch didn't quite break through everywhere, which hurt soldering. 4 passes works. Labels went to double speed with no cross hatch, which fixed the too-deep marking.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Copper isolation</th><td>1000&nbsp;mm/s, 45 passes, 300 lines/cm, 40&nbsp;kHz, 100&nbsp;%, cross hatch 45° incremental, beam comp 0.05&nbsp;mm (35 → 40 → 45 passes)</td></tr>
+        <tr><th>Pad openings</th><td>1000&nbsp;mm/s, 4 passes, 300 lines/cm, 40&nbsp;kHz, 100&nbsp;%, no cross hatch, 45° (15 → 3 → 4 passes). Also used for laser-burned fiducials</td></tr>
+        <tr><th>Labels</th><td>2000&nbsp;mm/s, 1 pass, 300 lines/cm, 40&nbsp;kHz, 100&nbsp;%, no cross hatch, 45°</td></tr>
+        <tr><th>Design rule</th><td>0.3&nbsp;mm trace, 0.3&nbsp;mm isolation between via rows. Keep traces clear of grid vias: a via touching a trace connects it to the back copper</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span>Where it went from here</span><time datetime="2026-11-18">2026-11-18</time></h2>
+    <p>Studio's raster fill was the slow part: the full L test coupon took 4&nbsp;h&nbsp;21&nbsp;min, and 86&nbsp;% of that was sweeping over copper with the laser off. Vector paths were no better, because Studio runs all of one loop's passes back to back. So the copper moved to my own G-code, sent straight to the laser, and I tested deliveries on a single 10&nbsp;mm, 0.3/0.3 trace:</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Raster, laser off at each stroke end</th><td>90 passes at 22.5&nbsp;+&nbsp;45n°: 68&nbsp;s, clean</td></tr>
+        <tr><th>Contour loops</th><td>16–18&nbsp;s at 1000 / 500 / 256&nbsp;mm/s: charred corners and both trace ends, worse when slower</td></tr>
+        <tr><th>Vector, laser-off hops</th><td>about 60&nbsp;s, then the laser hung</td></tr>
+        <tr><th>One vector zigzag per channel</th><td>about 20&nbsp;s, good cut, then the laser hung</td></tr>
+        <tr><th>Zigzag in a raster block</th><td>23&nbsp;s, clean. This is the one I use</td></tr>
+      </tbody>
+    </table>
+    <p>The winner stops each stroke 30&nbsp;µm short of the channel edge and joins the strokes laser-on into one zigzag, sent as a raster block. A raster block costs about 0.66&nbsp;ms per laser switch-on rather than per move, which is why it's fast. The hung jobs each needed a power cycle, so never send vector paths with laser-off moves or thousands of sharp reversals. The recipe went from 90 to 100 passes, and the 4-wire coupons took beam comp from 0.05 to 0.06 and then to 0.00&nbsp;mm.</p>
+  </article>
+
+  <footer class="titleblock">
+    <div class="tb-cell tb-wide"><span>Title</span>UV laser PCB isolation settings</div>
+    <div class="tb-cell"><span>Drawn</span>C. Brown</div>
+    <div class="tb-cell"><span>Back</span><a href="/">cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Contact</span><a href="mailto:cooper@cooperbrown.org">cooper@cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Rev</span>2026-11</div>
+    <div class="tb-cell"><span>Section</span><a href="/notes/">Notes</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

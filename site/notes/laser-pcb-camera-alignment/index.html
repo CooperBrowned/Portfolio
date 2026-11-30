@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aligning UV laser PCB cuts to fiducials with the laser's camera · Cooper Brown</title>
+  <!-- build:head -->
+  <meta name="description" content="Aligning UV laser PCB isolation cuts to copper fiducials with the laser&#x27;s own camera: burned X-corner marks, affine correction, focus and head-tilt data.">
+  <link rel="canonical" href="https://cooperbrown.org/notes/laser-pcb-camera-alignment/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aligning UV laser PCB cuts to fiducials with the laser&#x27;s camera · Cooper Brown">
+  <meta property="og:description" content="Aligning UV laser PCB isolation cuts to copper fiducials with the laser&#x27;s own camera: burned X-corner marks, affine correction, focus and head-tilt data.">
+  <meta property="og:url" content="https://cooperbrown.org/notes/laser-pcb-camera-alignment/">
+  <meta property="og:image" content="https://cooperbrown.org/notes/laser-pcb-camera-alignment/fiducials.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Aligning UV laser PCB cuts to fiducials with the laser's camera", "description": "Aligning UV laser PCB isolation cuts to copper fiducials with the laser's own camera: burned X-corner marks, affine correction, focus and head-tilt data.", "image": "https://cooperbrown.org/notes/laser-pcb-camera-alignment/fiducials.jpg", "url": "https://cooperbrown.org/notes/laser-pcb-camera-alignment/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}, "datePublished": "2026-11-20"}</script>
+<!-- /build:head -->
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <a class="name" href="/">Cooper Brown</a>
+    <nav>
+      <a href="/notes/">← All notes</a>
+    </nav>
+  </header>
+
+  <article class="article">
+    <h1>Aligning UV laser PCB cuts to fiducials with the laser's camera</h1>
+  <!-- build:note-context -->
+    <p class="context"><span>Note</span><time datetime="2026-11-20">2026-11-20</time><span>Part of <a href="/projects/laser-pcbs/">Laser-isolated PCBs</a></span></p>
+<!-- /build:note-context -->
+
+    <p class="lede">To cut 0.3&nbsp;mm isolation around 0.6&nbsp;mm via pads, the laser has to know where the board is to a few tens of microns. xTool's camera positioning for the F2 Ultra UV is advertised at 0.2&nbsp;mm and has no fiducial correction. This is how I align the cuts on my <a href="/projects/laser-pcbs/">laser-isolated PCBs</a> instead, with every alignment measurement I took on the way. By the Lens Driver v2, the test marks landed within 5–67&nbsp;µm of their aim before any correction.</p>
+
+    <h2><span>Getting the photos</span></h2>
+    <p>The camera photos come straight off the machine, over the same TLS WebSocket protocol my tools use to upload jobs: <code>GET /v1/camera/snap</code> on stream 0 for the main camera or stream 1 for the close-up one. The machine makes the JPEG itself (4000&nbsp;×&nbsp;3000). The two fill lights are set over the same protocol, which matters because the light direction moves things (below). In the very first tests I read the rectified photo xTool Studio caches on disk instead.</p>
+
+    <h2><span>Via-grid fit: why it failed</span><time datetime="2026-11-13">2026-11-13</time></h2>
+    <p>The first idea was to find the board from its own via grid in the camera photo (about 0.1&nbsp;mm/px): the four M3 holes for a rough pose, then centroids of the faint vias for an affine fit.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Vias found</th><td>933 of 991 on an L blank</td></tr>
+        <tr><th>Random</th><td>About 80&nbsp;µm per via, but averaged over ~930 vias the centre was stable to ±2&nbsp;µm and the corners to ±8&nbsp;µm</td></tr>
+        <tr><th>Systematic</th><td>Up to ±80&nbsp;µm in y and ±30&nbsp;µm in x, in a smooth pattern across the board</td></tr>
+        <tr><th>Scale</th><td>x and y 0.22&nbsp;% apart (10.013 vs 9.991&nbsp;px/mm)</td></tr>
+        <tr><th>Holes</th><td>Up to 0.3&nbsp;mm off the via fit, probably parallax through a 1.6&nbsp;mm deep hole</td></tr>
+        <tr><th>Orientation</th><td>Can't be read from the grid: all four rotations and a flip fit within ±10 vias</td></tr>
+      </tbody>
+    </table>
+    <p>The killer was glare. The fill light reflects off the glossy mask in a band across the board, and in that band the vias show up as bright highlights shifted off their centres, which drags the fit 0.1–0.2&nbsp;mm. Later tests found the via fit also moves with light direction: back light only shifted the board frame up to 144&nbsp;µm in y against both lights on, and other splits moved it 20–70&nbsp;µm. Flat copper marks don't move with the light.</p>
+
+    <h2><span>Burn marks, then measure them</span><time datetime="2026-11-13">2026-11-13</time></h2>
+    <p>The fix is to let the laser mark where it actually fires and measure each mark against board features right next to it in the same photo, so camera scale and distortion mostly cancel. First test: four 1&nbsp;mm copper dots, one near each corner of an L blank, placed by the camera alone.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>A, bottom right</th><td>−111 / −123&nbsp;µm (x / y from target)</td></tr>
+        <tr><th>B, bottom left</th><td>−264 / −138&nbsp;µm</td></tr>
+        <tr><th>C, top left</th><td>−202 / −344&nbsp;µm</td></tr>
+        <tr><th>D, top right</th><td>−64 / −461&nbsp;µm</td></tr>
+        <tr><th>Repeatability</th><td>Three images agree to 14&nbsp;µm on average, 30&nbsp;µm worst. Each dot-to-via reading ±7–17&nbsp;µm</td></tr>
+        <tr><th>Fit</th><td>Canvas to board scale 0.9955 (x) and 0.9958 (y), so the laser field is about 0.43&nbsp;% small. Rotation 0.27°. Residual 33&nbsp;µm per mark</td></tr>
+      </tbody>
+    </table>
+    <p>A validation job then put nine dots through that correction. Clear of the glare they landed 16–78&nbsp;µm from target (median 65), against 130–450&nbsp;µm uncorrected. The four in the glare band couldn't be measured.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>V1 · V2 · V3</th><td>65 · 16 · 48&nbsp;µm</td></tr>
+        <tr><th>V4 · V5 · V6</th><td>167 (glare) · 232 (edge of glare) · 78&nbsp;µm</td></tr>
+        <tr><th>V7 · V8 · V9</th><td>147 (glare) · 72 (glare) · 71&nbsp;µm</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span>X-corner fiducials</span><time datetime="2026-11-19">2026-11-19</time></h2>
+    <p>The marks got better as X-corners: two diagonal copper squares with the mask removed, read by correlating the photo against a template of the exact pattern. Rev&nbsp;2 of my blanks also has a copper/FR4 X-corner fiducial printed in each corner pocket. The crossing point is found from edges, so glare that brightens the copper doesn't move it, and copper is registered to the drill data (PCBWay holds holes to ±0.075&nbsp;mm) where silkscreen is only ±0.1–0.2&nbsp;mm. Measured under the microscope, the Rev&nbsp;2 fiducials sit within 10&nbsp;µm of where the vias say they should, ±25&nbsp;µm at any one corner.</p>
+    <div class="figrow n1"><figure><img src="fiducials.jpg" alt="Four burned X-corner marks seen through the laser's camera, each with a cross at its aim point" width="1280" height="320" loading="lazy"><figcaption>Fig. 1 — Burned X-corners in the laser's own camera, × = where each was aimed</figcaption></figure></div>
+    <p>Where the burned X-corners landed against their targets, and the correction fitted from them:</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>SN02 front · 11-14</th><td>TL +196/+83, BL +360/+114, TR +241/−13, BR +293/+62&nbsp;µm. Similarity: scale 1.0028, rotation −0.169°, residuals 72 / 60 / 32 / 23&nbsp;µm</td></tr>
+        <tr><th>SN02 back · 11-14</th><td>TL +208/+11, TR +122/+83, BL +272/+72, BR +222/+50&nbsp;µm. Scale 0.9980, rotation −0.116°, residuals 60 / 24 / 62 / 78&nbsp;µm</td></tr>
+        <tr><th>L run 1 · 11-15</th><td>TL +104/+196, TR −81/+262, BR −26/+99, BL +28/+106&nbsp;µm. Scale 0.99951, rotation 1.275° (the board's own tilt), residuals 3 / 47 / 67 / 46&nbsp;µm. Template correlation 0.87–0.89</td></tr>
+        <tr><th>L run 2 · 11-16</th><td>Marks 12–177&nbsp;µm from target. Scale 1.0019, rotation 1.73°, residuals 32–40&nbsp;µm</td></tr>
+        <tr><th>L run 4 · 11-17</th><td>Scale 1.00188, rotation 3.214°, residuals 11–38&nbsp;µm</td></tr>
+        <tr><th>L run 5 · 11-18</th><td>Residuals 11–16&nbsp;µm over 74&nbsp;mm, similarity fit</td></tr>
+        <tr><th>Lens Driver · 11-18</th><td>An affine fit found a real stretch, x +0.28&nbsp;% and y −0.35&nbsp;%, residuals 10–15&nbsp;µm. The similarity fit had left 40–75&nbsp;µm</td></tr>
+        <tr><th>Lens Driver v2 · 11-23</th><td>Before correction: 5–26&nbsp;µm in x and 21–67&nbsp;µm in y (LT2 −26/+67, LT3 −13/+39&nbsp;µm)</td></tr>
+      </tbody>
+    </table>
+    <p>The Rev&nbsp;1 boards (SN02 and the L coupons) have no printed fiducials, so the board pose there came from the via fit (49–114&nbsp;µm rms) and the marks were burned into free GND cells. On SN02 the laser landed about 0.1–0.36&nbsp;mm right of where the camera said, on both sides, so that part is the machine, not the board. On Rev&nbsp;2 every burn uses the same loop: find the board from its four fiducials, burn two X-corners on a diagonal pair of laser targets, photograph them, and correct the job by where they landed.</p>
+
+    <h2><span>My own camera calibration</span><time datetime="2026-11-19">2026-11-19</time></h2>
+    <p>I also built my own camera-to-laser mapping, independent of the factory one: a 7&nbsp;×&nbsp;7 grid of large X-corners at 12.7&nbsp;mm pitch, burned on a blank and mapped from raw camera pixels to laser G-code millimetres for both cameras, with no vias and no factory offsets.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Laser scale</th><td>Writes about 0.19&nbsp;% large: 1&nbsp;mm of G-code makes 1.0019&nbsp;mm</td></tr>
+        <tr><th>Target</th><td>The 42 burned marks' true positions saved to 5–7&nbsp;µm each, so the board works as a calibration target</td></tr>
+        <tr><th>Two-camera rig</th><td>33 views, 2231 points. A 111.00&nbsp;mm spacer measured 111.04&nbsp;mm from the cameras alone. No backlash from Z&nbsp;5 to 30 (under 5&nbsp;µm)</td></tr>
+        <tr><th>Z axis</th><td>Travels about 0.1–0.2&nbsp;% more than its readout</td></tr>
+        <tr><th>Per-height maps</th><td>Good to 19–29&nbsp;µm (main camera) and 11–14&nbsp;µm (close-up)</td></tr>
+        <tr><th>Glass plate model</th><td>Refitted on a glass calibration plate (3&nbsp;mm dots, 20&nbsp;mm pitch): residuals 0.052&nbsp;px (about 6&nbsp;µm) main and 0.28&nbsp;px (about 10&nbsp;µm) close-up. The plate and the via grid disagree by about 0.045&nbsp;%</td></tr>
+        <tr><th>Full workflow test</th><td>Four fiducials aimed at via centres: rms 30&nbsp;µm against the reference (44&nbsp;µm including the corner one)</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span>Focus moves the marks</span><time datetime="2026-11-20">2026-11-20</time></h2>
+    <p>Focus itself is forgiving. Position is not.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Best focus</th><td>Z&nbsp;≈&nbsp;7.8–8.1 on a 1.6&nbsp;mm board: 8.07 from a single-pulse ladder; 7.81&nbsp;±&nbsp;0.12, 7.84&nbsp;±&nbsp;0.08 and 8.03&nbsp;±&nbsp;0.12 at 100 / 60 / 40&nbsp;% power</td></tr>
+        <tr><th>Spot</th><td>About 37&nbsp;µm at best, 40&nbsp;µm at ±1&nbsp;mm, 60&nbsp;µm at +3&nbsp;mm: about 14&nbsp;µm per mm</td></tr>
+        <tr><th>Mark shift</th><td>−75&nbsp;±&nbsp;5&nbsp;µm per mm of Z in x, −128&nbsp;±&nbsp;11&nbsp;µm/mm in y (plus 2.5&nbsp;µm/mm per mm of board y). Up to 0.75&nbsp;mm over 6&nbsp;mm of Z</td></tr>
+        <tr><th>Laser scale vs Z</th><td>1.00004 at Z&nbsp;7.05, 1.00225 at 8.05, 1.00450 at 9.05: +0.23&nbsp;% per mm</td></tr>
+        <tr><th>1&nbsp;mm off</th><td>Calibrating at one height and working 1&nbsp;mm away costs about 0.2&nbsp;mm (main) or 0.3&nbsp;mm (close-up), nearly all a plain y shift</td></tr>
+        <tr><th>Head tilt</th><td>The whole head tilts about 7.5&nbsp;arcmin between Z&nbsp;5 and Z&nbsp;9, then holds to Z&nbsp;50. Coming down doesn't retrace it: −252 against −346&nbsp;arcsec at Z&nbsp;8, about 0.13&nbsp;mm of view and 40&nbsp;µm of Z</td></tr>
+      </tbody>
+    </table>
+    <div class="figrow n1"><figure><img src="z-shift.jpg" alt="Two plots of laser mark position against head Z, both falling in a straight line" width="1400" height="662" loading="lazy"><figcaption>Fig. 2 — Mark position against head Z: about −75&nbsp;µm/mm in x and −128&nbsp;µm/mm in y</figcaption></figure></div>
+    <p>So a calibration or a fiducial measurement only holds at the Z it was made at, the fiducials get re-burned for every job, and every photo and every burn happens at a Z reached from below, with at least 0.5&nbsp;mm of upward travel. The upload tool refuses anything else. Above Z&nbsp;9.5 the tilt is stable.</p>
+    <p>Two machine quirks cost me runs. Jobs uploaded with auto-start run the motion but never fire the laser, so every job waits for the button. And Z moves placed between burn blocks don't sync with the marking; the Z step has to go inside each block, the way xTool's own files do it.</p>
+  </article>
+
+  <footer class="titleblock">
+    <div class="tb-cell tb-wide"><span>Title</span>Laser camera alignment</div>
+    <div class="tb-cell"><span>Drawn</span>C. Brown</div>
+    <div class="tb-cell"><span>Back</span><a href="/">cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Contact</span><a href="mailto:cooper@cooperbrown.org">cooper@cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Rev</span>2026-11</div>
+    <div class="tb-cell"><span>Section</span><a href="/notes/">Notes</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A USB driver board for a motorized zoom lens: XIAO RP2040 + DRV8871 · Cooper Brown</title>
+  <!-- build:head -->
+  <meta name="description" content="USB driver for a motorized CCTV zoom lens (Computar H10Z0812MP): XIAO RP2040, 5→8 V boost, 3× DRV8871. Pinouts, crimp table, v1 vs v2 layout and bench tests.">
+  <link rel="canonical" href="https://cooperbrown.org/notes/lens-driver-board/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A USB driver board for a motorized zoom lens: XIAO RP2040 + DRV8871 · Cooper Brown">
+  <meta property="og:description" content="USB driver for a motorized CCTV zoom lens (Computar H10Z0812MP): XIAO RP2040, 5→8 V boost, 3× DRV8871. Pinouts, crimp table, v1 vs v2 layout and bench tests.">
+  <meta property="og:url" content="https://cooperbrown.org/notes/lens-driver-board/">
+  <meta property="og:image" content="https://cooperbrown.org/notes/lens-driver-board/board.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "A USB driver board for a motorized zoom lens: XIAO RP2040 + DRV8871", "description": "USB driver for a motorized CCTV zoom lens (Computar H10Z0812MP): XIAO RP2040, 5→8 V boost, 3× DRV8871. Pinouts, crimp table, v1 vs v2 layout and bench tests.", "image": "https://cooperbrown.org/notes/lens-driver-board/board.jpg", "url": "https://cooperbrown.org/notes/lens-driver-board/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}, "datePublished": "2026-11-23"}</script>
+<!-- /build:head -->
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <a class="name" href="/">Cooper Brown</a>
+    <nav>
+      <a href="/notes/">← All notes</a>
+    </nav>
+  </header>
+
+  <article class="article">
+    <h1>A USB driver board for a motorized zoom lens: XIAO RP2040 + DRV8871</h1>
+  <!-- build:note-context -->
+    <p class="context"><span>Note</span><time datetime="2026-11-23">2026-11-23</time><span>Part of <a href="/projects/open-rocket-tracker/">Open Rocket Tracker</a></span><span>Part of <a href="/projects/laser-pcbs/">Laser-isolated PCBs</a></span></p>
+<!-- /build:note-context -->
+
+    <p class="lede">The Computar H10Z0812MP zoom lens on my <a href="/projects/open-rocket-tracker/">rocket tracker</a> has three 8&nbsp;V DC motors (zoom, focus, iris) and preset pots on zoom and focus. This board runs all of it from one USB-C cable: a XIAO RP2040, a 5&nbsp;→&nbsp;8&nbsp;V boost and three DRV8871 H-bridges. I made it twice, both times laser-isolated in-house on my UV laser. Here's the circuit, the pinouts, what changed between the two layouts and how each board tested.</p>
+    <div class="figrow n1"><figure><img src="board.jpg" alt="The finished v2 lens driver board: XIAO RP2040 on the left, three DRV8871 drivers and the 6-pin JST XH motor connector on the right, 4-pin pot connector at the bottom" width="1400" height="1377"><figcaption>Fig. 1 — The v2 board. XIAO on the left, the three DRV8871s next to J1 (motors), J2 (pots) at the bottom, boost and inductor top right</figcaption></figure></div>
+
+    <h2><span>What the lens wants</span></h2>
+    <p>The H10Z0812MP is an 8–80&nbsp;mm F1.2 C-mount CCTV zoom. Each axis is a small DC motor: put 8&nbsp;V across its two wires to move it one way and reverse the polarity to move it back. Zoom and focus also have a 5&nbsp;kΩ preset pot, so you can read where they are. That's enough to close the loop on focus and zoom from the lens's own pots, which is the point of the board. From the Computar datasheet:</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Motors</th><td>DC 8&nbsp;V, about 4&nbsp;s end to end</td></tr>
+        <tr><th>Iris</th><td>≤&nbsp;20&nbsp;mA, white / brown</td></tr>
+        <tr><th>Focus</th><td>≤&nbsp;50&nbsp;mA, green / black, 5&nbsp;kΩ preset pot</td></tr>
+        <tr><th>Zoom</th><td>≤&nbsp;45&nbsp;mA, yellow / red, 5&nbsp;kΩ preset pot</td></tr>
+        <tr><th>Pot wires</th><td>Supply (+) purple, focus position blue, return (−) orange, zoom position grey</td></tr>
+      </tbody>
+    </table>
+    <p>The lens lets you tie brown, black and red together as a common return. Don't, if you drive it with H-bridges: each motor needs both of its own wires.</p>
+
+    <h2><span>The circuit</span><time datetime="2026-10-28">2026-10-28</time></h2>
+    <p>USB-C into the XIAO gives 5&nbsp;V. The XIAO's 5&nbsp;V pin feeds a TLV61046A boost set to 7.95&nbsp;V for the motor rail (VM), and VM feeds three DRV8871s, one per motor. The current limit on each driver is set by one resistor, so there's no sense resistor. At 180&nbsp;kΩ it's 64&nbsp;kV&nbsp;/&nbsp;180&nbsp;kΩ&nbsp;≈&nbsp;0.36&nbsp;A, far above what the motors draw, so it's only a safety cap. All 18 parts are SMD on the front.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>U1</th><td>Seeed XIAO RP2040 (castellated module, USB-C, 3.3&nbsp;V logic)</td></tr>
+        <tr><th>U2</th><td>TI TLV61046A boost, SOT-23-6. 5&nbsp;V&nbsp;→&nbsp;0.795&nbsp;×&nbsp;(1&nbsp;+&nbsp;180k/20k)&nbsp;=&nbsp;7.95&nbsp;V. EN tied to VIN, always on</td></tr>
+        <tr><th>L1</th><td>10&nbsp;µH shielded, Bourns SRN4018-100M</td></tr>
+        <tr><th>U3–U5</th><td>TI DRV8871DDAR H-bridge, HSOP-8 PowerPAD: zoom, focus, iris</td></tr>
+        <tr><th>R1 / R2</th><td>180&nbsp;kΩ / 20&nbsp;kΩ 1&nbsp;%, boost feedback divider</td></tr>
+        <tr><th>R3–R5</th><td>180&nbsp;kΩ 1&nbsp;%, ILIM, ≈&nbsp;0.36&nbsp;A per driver</td></tr>
+        <tr><th>C1–C5</th><td>Designed 2.2&nbsp;µF 25&nbsp;V X7R 0805. My 0805 sample book has no 2.2&nbsp;µF, so both boards have 1&nbsp;µF 50&nbsp;V</td></tr>
+        <tr><th>J1</th><td>JST XH 6-pin SMT side-entry (S6B-XH-SM4-TB), motors</td></tr>
+        <tr><th>J2</th><td>JST XH 4-pin SMT side-entry (S4B-XH-SM4-TB), preset pots</td></tr>
+        <tr><th>Pot supply</th><td>The pots are powered from GPIO D3 (POT_VCC), not from 3V3, so firmware has to drive it high. Wipers go to A1 (zoom) and A2 (focus)</td></tr>
+      </tbody>
+    </table>
+    <p>The DRV8871 takes two inputs per motor: IN1/IN2 = 1/0 forward, 0/1 reverse, 1/1 brake, 0/0 coast and sleep. Its inputs have internal pull-downs, so the motors stay off until firmware runs. The exposed pad sits on GND copper, and at lens-motor currents soldering it is optional.</p>
+
+    <h2><span>Pinouts and crimping</span></h2>
+    <p>Both boards use the same J1/J2 pin order, checked pin by pin between the two board files, so one set of cables fits either. IN1 high and IN2 low makes the A wire positive. Crimp to these tables:</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>J1-1</th><td>ZOOM_B · red (zoom −)</td></tr>
+        <tr><th>J1-2</th><td>ZOOM_A · yellow (zoom +)</td></tr>
+        <tr><th>J1-3</th><td>FOCUS_B · black (focus −)</td></tr>
+        <tr><th>J1-4</th><td>FOCUS_A · green (focus +)</td></tr>
+        <tr><th>J1-5</th><td>IRIS_B · brown (iris −)</td></tr>
+        <tr><th>J1-6</th><td>IRIS_A · white (iris +)</td></tr>
+        <tr><th>J2-1</th><td>POT_VCC (D3) · purple, supply (+)</td></tr>
+        <tr><th>J2-2</th><td>FOCUS_POS (A2) · blue, focus position</td></tr>
+        <tr><th>J2-3</th><td>GND · orange, return (−)</td></tr>
+        <tr><th>J2-4</th><td>ZOOM_POS (A1) · grey, zoom position</td></tr>
+      </tbody>
+    </table>
+    <p>The easiest way to crimp: push the empty housing onto the header, then put each crimped wire into the hole in front of its pin. The cable side is XHP-6 and XHP-4 housings with SXH-001T-P0.6 crimps, or a pre-crimped XH lead kit, which is what I used.</p>
+    <p>The analog side and the pot supply are the same on both boards. The motor inputs moved in v2, so the firmware needs a pin table per board:</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>ZOOM IN1/IN2</th><td>v2: D4 / D6 (GP6 / GP0) · SN02: D8 / D7 (GP2 / GP1)</td></tr>
+        <tr><th>FOCUS IN1/IN2</th><td>v2: D5 / D7 (GP7 / GP1) · SN02: D4 / D9 (GP6 / GP4)</td></tr>
+        <tr><th>IRIS IN1/IN2</th><td>v2: D9 / D8 (GP4 / GP2) · SN02: D6 / D5 (GP0 / GP7)</td></tr>
+        <tr><th>ZOOM_POS</th><td>A1 (GP27), ADC</td></tr>
+        <tr><th>FOCUS_POS</th><td>A2 (GP28), ADC</td></tr>
+        <tr><th>POT_VCC</th><td>D3 (GP29), drive high</td></tr>
+        <tr><th>Unused</th><td>D0, D10, 3V3</td></tr>
+      </tbody>
+    </table>
+    <p>On v2 all six motor inputs are on separate PWM channels.</p>
+
+    <h2><span>v1 (SN02) vs v2</span><time datetime="2026-11-21">2026-11-21</time></h2>
+    <p>Both are built on the S size of my <a href="/projects/laser-pcbs/">Modular PCBs blanks</a>: SN02 on a Rev&nbsp;1 blank, v2 on Rev&nbsp;2, which adds corner pockets, Cu/FR4 fiducials, laser targets and an F/B key. The circuit and BOM didn't change. The layout did, mostly to make bridges less likely after SN02's 3.3&nbsp;V short.</p>
+    <div class="figrow n1"><figure><img src="sn02-vs-v2.jpg" alt="Copper renders of the two layouts side by side: SN02 on the Rev 1 blank and v2 on the Rev 2 blank" width="1400" height="734" loading="lazy"><figcaption>Fig. 2 — Front copper, SN02 (left) and v2 (right). Each colour is a net; the brown is the GND pour</figcaption></figure></div>
+    <table class="spec">
+      <tbody>
+        <tr><th>Connectors</th><td>SN02: J1 on the left edge, J2 on the right. v2: J1 on the right edge (pin 1 at the bottom), J2 on the bottom edge (pin 1 at the left), so both cables leave near one corner. They can't share one edge of a Rev&nbsp;2 blank: J1 alone needs 21.8&nbsp;mm and the free edge between pockets is 21.6&nbsp;mm. The USB-C comes out the left edge</td></tr>
+        <tr><th>Under the XIAO</th><td>SN02 routed traces under the module. v2 has no front copper under it</td></tr>
+        <tr><th>Clearances</th><td>v2: every routed trace is at least 0.4&nbsp;mm from other-net copper, and the GND pour stands 0.5&nbsp;mm off all non-GND copper (SN02: 0.25&nbsp;mm)</td></tr>
+        <tr><th>Grid vias</th><td>The blank has a grid of vias. 48 of them sit within 0.45&nbsp;mm of a pad on another net, and v2 leaves those floating, so a solder bridge onto one shorts nothing. On SN02 they were GND, some only 0.27&nbsp;mm from signal pads, the XIAO's 3V3 pad among them</td></tr>
+        <tr><th>Motor traces</th><td>v2 stacks the drivers 5.08&nbsp;mm apart, so their outputs line up with J1's pins and run straight across. Each driver's OUT1/OUT2 and IN1/IN2 are swapped together, so IN1 high still makes the A wire positive. That's why the motor-input pin map changed</td></tr>
+        <tr><th>Trade-offs</th><td>The VM caps C3–C5 sit in the bottom-right corner, 5–18&nbsp;mm from their drivers on a 0.5&nbsp;mm back trace, fine at a 0.36&nbsp;A limit. There's more copper on the back (+5V, the VM bus, two motor inputs, ZOOM_POS, the three ILIM runs). The driver bodies are only about 0.2&nbsp;mm apart, so place them square</td></tr>
+        <tr><th>Checks</th><td>v2: KiCad DRC 0 errors, 0 unconnected, ERC 0 errors, all 83 pads match the schematic</td></tr>
+      </tbody>
+    </table>
+    <div class="figrow n1"><figure class="tall"><img src="back.jpg" alt="Back of the v2 board, showing the laser-isolated back traces and vias" width="1400" height="1381" loading="lazy"><figcaption>Fig. 3 — The back of v2: the VM bus, motor inputs and ILIM runs, isolated on the laser</figcaption></figure></div>
+    <p>The driver orientation trips people up, so for whoever solders one: pin 1 is the dot or dimple on top of the DRV8871, and the bevelled long edge is the pins 1–4 side. Placed 180° the wrong way, the chip's VM pin lands on the ground pad and it dies at power-on. If the dot and the printing ever disagree, trust the dot. On the TLV61046A, pin 1 is the leg nearest L1, and its tiny printed code reads upside down when it's right.</p>
+
+    <h2><span>SN02: build and bench test</span><time datetime="2026-11-19">2026-11-19</time></h2>
+    <p>SN01 was cut a little wrong, so the first real board is SN02. I laser-isolated it on a Rev&nbsp;1 blank on 2026-11-18. Rev&nbsp;1 has no fiducials, so I burned my own X-corner marks on each side, measured them and corrected the job from them (the <a href="/notes/laser-pcb-camera-alignment/">camera alignment note</a> covers how).</p>
+    <p>Assembly was stencil, paste and hotplate:</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Stencil</th><td>0.1&nbsp;mm 304 stainless, cut on the xTool F2 Ultra and held in my stencil jig. One firm pass with a stiff blade at 45–60°, then lift the clamp straight up</td></tr>
+        <tr><th>Paste</th><td>Sn63/Pb37 T4 no-clean, melts at 183&nbsp;°C</td></tr>
+        <tr><th>Profile</th><td>Soak 150–165&nbsp;°C for 60–90&nbsp;s, peak 210–225&nbsp;°C at the board, 30–60&nbsp;s above 183&nbsp;°C</td></tr>
+        <tr><th>Hotplate</th><td>350&nbsp;W 100&nbsp;×&nbsp;100&nbsp;mm constant-temperature plate: set 150&nbsp;°C, soak 60–90&nbsp;s once it reads 150, then set 235&nbsp;°C. Judge by the paste going from dull grey to shiny, and give it 15–30&nbsp;s after the last joint (the driver thermal pads) goes shiny. Cool without bumping or blowing on it</td></tr>
+        <tr><th>Order</th><td>Low, fiddly parts first: drivers, boost, L1, resistors, caps, then J1 (its courtyard overlaps the XIAO's on SN02) and J2. Everything except the XIAO goes on the hotplate. The XIAO is hand-soldered last with flux; its pads just get tinned by the paste in reflow</td></tr>
+        <tr><th>Inspection</th><td>Microscope for bridges on the 1.27&nbsp;mm DRV8871 pins and the SOT-23-6</td></tr>
+      </tbody>
+    </table>
+    <p>Before the first USB plug-in I ran eight resistance checks with the board unpowered. They catch the faults that kill something the moment power arrives. Readings across capacitors start low and climb; the value it settles at is what counts.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>1 · +5V–GND</th><td>Across C1. Climbs to OL without the XIAO, settles above ~100&nbsp;Ω with it. Don't plug in under ~10&nbsp;Ω</td></tr>
+        <tr><th>2 · VM–GND</th><td>Across C2. ~200&nbsp;kΩ (R1&nbsp;+&nbsp;R2). Under ~1&nbsp;kΩ is usually a bridge on a driver's VM pin or a blob under a driver</td></tr>
+        <tr><th>3 · +5V–VM</th><td>Above ~1&nbsp;kΩ. Under ~100&nbsp;Ω, look for a bridge on U2's bottom-row legs</td></tr>
+        <tr><th>4 · SW–GND</th><td>L1 to GND. Same as check 1, since L1 joins SW to +5V. Low here and on 1: U2's top-right legs are bridged</td></tr>
+        <tr><th>5 · Across L1</th><td>~0&nbsp;Ω. OL means L1 is open at one end: not dangerous, but the boost won't run</td></tr>
+        <tr><th>6 · FB–GND</th><td>Across R2, ~18–20&nbsp;kΩ. ~0&nbsp;Ω and the boost runs up to its ~30&nbsp;V maximum. ~180&nbsp;kΩ means R1 and R2 are swapped</td></tr>
+        <tr><th>7 · VM–FB</th><td>Across R1, ~170–180&nbsp;kΩ. OL means R1 is open, which also makes the boost run away</td></tr>
+        <tr><th>8 · XIAO 3V3</th><td>3V3 to GND on the XIAO pads, above ~100&nbsp;Ω. Don't plug in under ~10&nbsp;Ω</td></tr>
+      </tbody>
+    </table>
+    <p>The motor inputs and outputs aren't in that list on purpose: at plug-in the drivers' inputs sit low, so their outputs stay off. On the first plug-in the idle current should be well under 100&nbsp;mA, nothing should get warm in the first 5–10&nbsp;s, and VM across C2 should read 7.9–8.0&nbsp;V. About 5&nbsp;V means the boost isn't running. Over 9&nbsp;V, unplug.</p>
+    <p>SN02's first plug-in was fine: nothing got hot and the XIAO came up on USB. Then I resoldered a XIAO pin that hadn't connected well, and that shorted the XIAO's 3V3 to GND. Wicking the unused 3V3 castellation off its board pad didn't clear it, so the fault was on the module side. I fixed it and the board lit up again.</p>
+    <p>I flashed MicroPython v1.29.0. The 1200-baud reset drops the XIAO into its bootloader, so no BOOT button needed. With the lens unplugged, the pins were switched from the PC over the REPL while I measured:</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Boost and pot supply</th><td>VM across C2 and POT_VCC at J2 pin 1: pass</td></tr>
+        <tr><th>Motor outputs</th><td>Zoom, focus and iris at J1, forward / off / reverse with all three cycling together: all switch both ways</td></tr>
+        <tr><th>Pot inputs</th><td>A1 and A2, each grounded with a wire: about 3.13&nbsp;V idle on the RP2040's internal pull-ups, 0.00–0.01&nbsp;V grounded</td></tr>
+      </tbody>
+    </table>
+    <p>With nothing connected, the pot inputs float down to about 0.1&nbsp;V, so that test only means something with the internal pull-ups on. They're a test setting. With the pots connected they stay off.</p>
+
+    <h2><span>v2: build and bench test</span><time datetime="2026-11-23">2026-11-23</time></h2>
+    <p>The v2 board was burned, stencilled, assembled, flashed and tested in one day. The front isolation has 0.5&nbsp;mm channels to match the pour clearance, the back 0.30&nbsp;mm (wider on the back adds no bridging margin, since nothing is soldered there). Each burn was aligned from the blank's fiducials plus two marks burned on its laser targets, about 26&nbsp;min of laser time in all against 13.4 for SN02. The <a href="/projects/laser-pcbs/">laser PCB page</a> has the process. I didn't mark reference designators on this one: the auto-placer put the U3/U4/U5 labels beside the wrong drivers.</p>
+    <p>Paste, hotplate profile and inspection were the same as SN02.</p>
+    <div class="figrow n2 even"><figure><video src="reflow.mp4" poster="reflow.jpg" width="960" height="640" autoplay muted loop playsinline preload="metadata" aria-label="The v2 lens driver board reflowing on the hotplate at about 215 °C"></video><figcaption>Fig. 4 — v2 on the hotplate at the peak</figcaption></figure><figure><img src="mask-flakes.jpg" alt="The reflowed v2 board on the hotplate next to flakes of green solder mask" width="1400" height="934" loading="lazy"><figcaption>Fig. 5 — After reflow. The green flakes are my UV-cured solder mask</figcaption></figure></div>
+    <p>It came up on USB with the factory firmware, and I flashed the same MicroPython v1.29.0 file as SN02. Then a self check that runs on the XIAO and tests everything the XIAO can see by itself, with the lens unplugged:</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Pins</th><td>Every pin follows its own pull-up and pull-down, and can be driven high and low</td></tr>
+        <tr><th>Bridges</th><td>None between any two of the 11 pins</td></tr>
+        <tr><th>Motor inputs</th><td>All six show the DRV8871's internal pull-down, which proves the XIAO joint, the trace and vias, and the driver's pin joint</td></tr>
+        <tr><th>Pot side</th><td>POT_VCC and the two pot inputs, read through the ADC</td></tr>
+      </tbody>
+    </table>
+    <p>Results:</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Self check</th><td>33 of 33 pass, run twice</td></tr>
+        <tr><th>POT_VCC</th><td>3.29&nbsp;V driven high, 0.01&nbsp;V driven low, at the XIAO pin</td></tr>
+        <tr><th>ZOOM / FOCUS_POS</th><td>3.15 / 3.14&nbsp;V on pull-up, 0.05&nbsp;V on pull-down, at the XIAO pins</td></tr>
+        <tr><th>Chip temp</th><td>30&nbsp;°C</td></tr>
+        <tr><th>Motor outputs</th><td>All three channels cycled together (forward 5&nbsp;s, off 3&nbsp;s, reverse 5&nbsp;s, off 3&nbsp;s), each pair measured at J1 (zoom 1–2, focus 3–4, iris 5–6): all three good</td></tr>
+      </tbody>
+    </table>
+    <p>The self check can't see the boost, the driver outputs or the connector joints, because nothing on the board feeds those back to the XIAO. That's what the meter at J1 is for. The J1 result also proves the 8&nbsp;V boost works, since the drivers have no other supply. And the new pin map works as designed: zoom D4/D6, focus D5/D7, iris D9/D8.</p>
+    <div class="figrow n2 even"><figure><video src="closeup.mp4" poster="closeup.jpg" width="960" height="640" autoplay muted loop playsinline preload="metadata" aria-label="Close-up of the three reflowed DRV8871 drivers, the boost converter and the inductor"></video><figcaption>Fig. 6 — The three DRV8871s, the TLV61046A and L1 after reflow</figcaption></figure><figure><video src="powered.mp4" poster="powered.jpg" width="960" height="640" autoplay muted loop playsinline preload="metadata" aria-label="The v2 board on USB with leads plugged into both JST connectors and the XIAO LED lit"></video><figcaption>Fig. 7 — On USB, leads in J1 and J2</figcaption></figure></div>
+
+    <h2><span>Lessons</span></h2>
+    <p><strong>Don't rework a castellated module by hand if you can avoid it.</strong> Touching up one XIAO pin is what shorted SN02's 3.3&nbsp;V rail, and the damage was in the module, not the board. Solder the module last and carefully, or put it on headers.</p>
+    <p><strong>Keep GND away from the module's pads.</strong> SN02's GND grid vias were as close as 0.27&nbsp;mm to signal pads, the XIAO's 3V3 pad among them, which made them a suspect for that short. v2 leaves those vias floating and pulls the pour back to 0.5&nbsp;mm.</p>
+    <p><strong>Skip the UV-cured solder mask.</strong> On v2 I put down my own UV-cured mask after the copper burns and laser-opened the pads through it. It didn't survive the hotplate and came off in flakes (Fig.&nbsp;5). I've stopped using solder mask on my boards since, and they work fine without it.</p>
+    <p><strong>A self check isn't the whole test.</strong> A self check on the XIAO is quick and catches opens and bridges on every pin it touches, but the boost, the driver outputs and the connector joints still need a meter.</p>
+  </article>
+
+  <footer class="titleblock">
+    <div class="tb-cell tb-wide"><span>Title</span>USB lens driver board</div>
+    <div class="tb-cell"><span>Drawn</span>C. Brown</div>
+    <div class="tb-cell"><span>Back</span><a href="/">cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Contact</span><a href="mailto:cooper@cooperbrown.org">cooper@cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Rev</span>2026-11</div>
+    <div class="tb-cell"><span>Section</span><a href="/notes/">Notes</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

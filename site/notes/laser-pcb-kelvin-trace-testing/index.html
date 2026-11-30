@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measuring laser-cut PCB traces with 4-wire Kelvin coupons · Cooper Brown</title>
+  <!-- build:head -->
+  <meta name="description" content="Measuring laser-isolated PCB traces with 4-wire Kelvin coupons: copper thickness, width loss and 0.10 mm gap isolation across five UV laser test boards.">
+  <link rel="canonical" href="https://cooperbrown.org/notes/laser-pcb-kelvin-trace-testing/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Measuring laser-cut PCB traces with 4-wire Kelvin coupons · Cooper Brown">
+  <meta property="og:description" content="Measuring laser-isolated PCB traces with 4-wire Kelvin coupons: copper thickness, width loss and 0.10 mm gap isolation across five UV laser test boards.">
+  <meta property="og:url" content="https://cooperbrown.org/notes/laser-pcb-kelvin-trace-testing/">
+  <meta property="og:image" content="https://cooperbrown.org/notes/laser-pcb-kelvin-trace-testing/coupon.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Measuring laser-cut PCB traces with 4-wire Kelvin coupons", "description": "Measuring laser-isolated PCB traces with 4-wire Kelvin coupons: copper thickness, width loss and 0.10 mm gap isolation across five UV laser test boards.", "image": "https://cooperbrown.org/notes/laser-pcb-kelvin-trace-testing/coupon.jpg", "url": "https://cooperbrown.org/notes/laser-pcb-kelvin-trace-testing/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}, "datePublished": "2026-11-18"}</script>
+<!-- /build:head -->
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <a class="name" href="/">Cooper Brown</a>
+    <nav>
+      <a href="/notes/">← All notes</a>
+    </nav>
+  </header>
+
+  <article class="article">
+    <h1>Measuring laser-cut PCB traces with 4-wire Kelvin coupons</h1>
+  <!-- build:note-context -->
+    <p class="context"><span>Note</span><time datetime="2026-11-18">2026-11-18</time><span>Part of <a href="/projects/laser-pcbs/">Laser-isolated PCBs</a></span></p>
+<!-- /build:note-context -->
+
+    <p class="lede">A microscope can't tell you how much copper a laser left under the solder mask. A 4-wire resistance measurement on a long trace can. These are the Kelvin coupons behind my <a href="/projects/laser-pcbs/">laser-isolated PCBs</a>, with every reading I took, the copper thickness and width each board fits to, and whether the narrow gaps isolate.</p>
+
+    <h2><span>Method</span></h2>
+    <p>Each coupon is a set of long snaking traces cut into the GND pour of a blank. A constant-current supply drives each trace through its end tabs or pads, and a meter reads millivolts across two sense taps a known length apart. The taps carry no current, so the length between them is exact. A plain 2-wire reading on the meter's ohms range doesn't work: contact resistance swamps traces this small.</p>
+    <p>Across traces of different drawn width, the resistance fits</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Model</th><td>R = (ρ/t)·(L/(W − Δw) − 0.44&nbsp;×&nbsp;corners)</td></tr>
+        <tr><th>ρ</th><td>1.7315e-8&nbsp;Ω·m, annealed copper at 21.1&nbsp;°C</td></tr>
+        <tr><th>Unknowns</th><td>Copper thickness t and width loss Δw. Each square corner counts as 0.44 squares</td></tr>
+        <tr><th>Isolation check</th><td>Trace to a GND pad on the meter: open (OL) passes. A partly cleared gap also shows as a trace reading wider, so lower R, than its neighbours</td></tr>
+      </tbody>
+    </table>
+    <p>The microscope still matters for the gaps. Optical widths of the mask strip under-read the copper by about 25&nbsp;µm per edge, because the mask burns back further than the copper does.</p>
+
+    <h2><span>Every board</span></h2>
+    <table class="spec">
+      <tbody>
+        <tr><th>2026-11-12 · Resistance 4</th><td>L blank, xTool Studio raster, 35 passes, cross hatch, beam comp 0.05&nbsp;mm. 3 snakes (0.3 / 0.6 / 1.0&nbsp;mm), 264.16&nbsp;mm, 8 corners. <strong>t&nbsp;≈&nbsp;33&nbsp;µm, Δw&nbsp;≈&nbsp;7&nbsp;µm</strong> narrower (leave-one-out −28 to +12). No snake shorted to GND</td></tr>
+        <tr><th>2026-11-15 · Run 1</th><td>L blank, Studio raster, 45 passes, beam comp 0.05&nbsp;mm. 10 snakes, 134.62&nbsp;mm, 6 corners. <strong>t&nbsp;=&nbsp;37.4&nbsp;±&nbsp;0.8&nbsp;µm, Δw&nbsp;=&nbsp;16&nbsp;±&nbsp;5&nbsp;µm</strong> narrower. All gaps down to 0.10&nbsp;mm open</td></tr>
+        <tr><th>2026-11-16 · Run 2</th><td>Same coupon, my own contour-fill vector paths, beam comp 0.06&nbsp;mm, about 32&nbsp;min of laser time. No 4-wire readings recorded</td></tr>
+        <tr><th>2026-11-17 · Run 4</th><td>Same coupon, Serpentine raster (my own G-code), 90 passes, beam comp 0.06&nbsp;mm, 51:46. <strong>t&nbsp;=&nbsp;34.0&nbsp;±&nbsp;0.7&nbsp;µm, traces 53&nbsp;±&nbsp;6&nbsp;µm wider</strong> than drawn. All gaps down to 0.10&nbsp;mm open</td></tr>
+        <tr><th>2026-11-18 · Run 5</th><td>Comp/gap coupon, Serpentine, beam comp 0 / 0.01 / 0.02&nbsp;mm, 50.8&nbsp;mm strips. Top copper width = drawn + about 1.2&nbsp;×&nbsp;comp + 4&nbsp;µm. Copper 34–37&nbsp;µm across the one blank. Beam comp set to 0.00&nbsp;mm from this</td></tr>
+      </tbody>
+    </table>
+    <div class="figrow n2 even"><figure><img src="coupon.jpg" alt="An L test board with three snaking traces wired to a supply with alligator clips" width="1400" height="1050" loading="lazy"><figcaption>Fig. 1 — Resistance 4, wired for 4-wire</figcaption></figure><figure><img src="micro.jpg" alt="Macro photo of a 0.10 mm isolation gap and a 0.15 mm trace between vias" width="1400" height="1050" loading="lazy"><figcaption>Fig. 2 — Run 1: 0.10&nbsp;mm gap (top) and 0.15&nbsp;mm trace, 4.4&nbsp;µm/px</figcaption></figure></div>
+
+    <h2><span>Resistance 4</span><time datetime="2026-11-12">2026-11-12</time></h2>
+    <p>Three snakes, each 5 rows × 20 via cells with 0.3&nbsp;mm isolation, plus a mask-only GND opening for the isolation check. Measured at 70&nbsp;°F (21.1&nbsp;°C), supply in constant current reading 0.504&nbsp;A.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>0.3&nbsp;mm</th><td>238.1&nbsp;mV · 0.4724&nbsp;Ω · not shorted</td></tr>
+        <tr><th>0.6&nbsp;mm</th><td>116.2&nbsp;mV · 0.2306&nbsp;Ω · not shorted</td></tr>
+        <tr><th>1.0&nbsp;mm</th><td>70.6&nbsp;mV · 0.1401&nbsp;Ω · not shorted</td></tr>
+        <tr><th>Fit</th><td>Sheet resistance 0.526&nbsp;mΩ/sq, so t&nbsp;≈&nbsp;33&nbsp;µm. Δw&nbsp;≈&nbsp;7&nbsp;µm. Residuals −0.05 / +0.8 / −1.5&nbsp;%</td></tr>
+        <tr><th>Current check</th><td>1.002&nbsp;V across 2&nbsp;Ω and 498.8&nbsp;mV across 1&nbsp;Ω: the true current was about 0.500&nbsp;A, which puts t at about 32.7&nbsp;µm. Within the resistors' unknown tolerance, so the call stays at 33&nbsp;µm</td></tr>
+      </tbody>
+    </table>
+    <p>That's essentially bare 1&nbsp;oz foil. The 1.0&nbsp;mm snake has only about 0.17&nbsp;mm of drawn copper left next to the vias and still didn't short.</p>
+
+    <h2><span>Run 1: width and isolation</span><time datetime="2026-11-15">2026-11-15</time></h2>
+    <p>Ten snakes over a whole L blank, two per row, each 4 runs joined by 3 U-turns. Both clamp tabs sit on the same board edge, and the sense taps A and B sit on 0.25&nbsp;mm stubs to 1.6&nbsp;mm pads, 134.62&nbsp;mm and 6 corners apart on every snake. Width snakes run at a 0.30&nbsp;mm gap; isolation snakes run the test gap around every corner. Odd snakes are on the left half and even on the right, so a left/right difference can't pose as a width effect. Supply at 0.500–0.501&nbsp;A.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>#1 W1.00 G0.30</th><td>30.4&nbsp;mV · effective 1005&nbsp;µm · OL</td></tr>
+        <tr><th>#9 W0.50 G0.30</th><td>63.6&nbsp;mV · 485&nbsp;µm · OL</td></tr>
+        <tr><th>#10 W0.30 G0.30</th><td>112.4&nbsp;mV · 276&nbsp;µm · OL</td></tr>
+        <tr><th>#2 W0.25 G0.30</th><td>133.4&nbsp;mV · 233&nbsp;µm · OL</td></tr>
+        <tr><th>#6 W0.20 G0.30</th><td>172.6&nbsp;mV · 180&nbsp;µm · OL</td></tr>
+        <tr><th>#5 W0.15 G0.30</th><td>226.6&nbsp;mV · 137&nbsp;µm · OL</td></tr>
+        <tr><th>#8 W0.30 G0.25</th><td>113.5&nbsp;mV · 273&nbsp;µm · OL</td></tr>
+        <tr><th>#7 W0.30 G0.20</th><td>110.8&nbsp;mV · 280&nbsp;µm · OL</td></tr>
+        <tr><th>#4 W0.30 G0.15</th><td>111.6&nbsp;mV · 278&nbsp;µm · OL</td></tr>
+        <tr><th>#3 W0.30 G0.10</th><td>108.7&nbsp;mV · 285&nbsp;µm · OL</td></tr>
+        <tr><th>Fit</th><td>Width series (#1, 2, 5, 6, 9, 10): t&nbsp;=&nbsp;37.4&nbsp;±&nbsp;0.8&nbsp;µm, Δw&nbsp;=&nbsp;16&nbsp;±&nbsp;5&nbsp;µm, RMS residual 2.0&nbsp;%. With a left/right term on all ten: t&nbsp;=&nbsp;37.5&nbsp;±&nbsp;0.5&nbsp;µm, Δw&nbsp;=&nbsp;14&nbsp;±&nbsp;3&nbsp;µm, right side 3.2&nbsp;±&nbsp;0.9&nbsp;% higher R, RMS 1.2&nbsp;%</td></tr>
+      </tbody>
+    </table>
+    <p>Effective width is what each R implies at t&nbsp;=&nbsp;37.4&nbsp;µm. The 0.15&nbsp;mm trace is continuous and sits on the fit. The 0.30&nbsp;mm trace next to each gap reads 273–285&nbsp;µm whatever the gap, and the spread follows the side of the board, not the gap, so narrow gaps neither short nor eat the trace. The macro photos agree: no slivers, bridges or pinch-offs, and clean corners at every gap. Tab to G was OL on every snake, which is meter level (tens of MΩ).</p>
+    <p>The edges have a jog every 1.484&nbsp;mm, 23–28&nbsp;µm high. That's Studio snapping the fill to a machine-aligned grid of 33.3&nbsp;µm scan lines while the board sat 1.275° off square (33.3&nbsp;µm&nbsp;÷&nbsp;tan&nbsp;1.275° predicts 1.496&nbsp;mm). Each edge stays within about ±15&nbsp;µm of the drawn line, and over 134&nbsp;mm it moves R by under 1&nbsp;%, but the narrowest point of G&nbsp;0.10 and 0.15 is up to 33&nbsp;µm under drawn.</p>
+
+    <h2><span>Run 4: Serpentine</span><time datetime="2026-11-17">2026-11-17</time></h2>
+    <p>The same coupon on a fresh blank, cut with my own Serpentine G-code: 90 raster passes at 22.5&nbsp;+&nbsp;45n°, strokes stopped 30&nbsp;µm short of the channel edge and joined laser-on. 12.0&nbsp;M moves and 32,356 laser switch-ons ran in 51:46. Supply at 0.5&nbsp;A; the expected column assumes run 1's copper.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>#5 W0.15 G0.30</th><td>167.5&nbsp;mV (expected 214.3) · effective 204&nbsp;µm · OL</td></tr>
+        <tr><th>#6 W0.20 G0.30</th><td>135.9&nbsp;mV (159.2) · 251&nbsp;µm · OL</td></tr>
+        <tr><th>#2 W0.25 G0.30</th><td>110.7&nbsp;mV (126.6) · 308&nbsp;µm · OL</td></tr>
+        <tr><th>#10 W0.30 G0.30</th><td>98.8&nbsp;mV (105.0) · 345&nbsp;µm · OL</td></tr>
+        <tr><th>#9 W0.50 G0.30</th><td>62.7&nbsp;mV (62.3) · 541&nbsp;µm · OL</td></tr>
+        <tr><th>#1 W1.00 G0.30</th><td>31.3&nbsp;mV (30.7) · 1073&nbsp;µm · OL</td></tr>
+        <tr><th>#3 W0.30 G0.10</th><td>98.8&nbsp;mV · OL</td></tr>
+        <tr><th>#4 W0.30 G0.15</th><td>98.8&nbsp;mV · OL</td></tr>
+        <tr><th>#7 W0.30 G0.20</th><td>98.9&nbsp;mV · OL</td></tr>
+        <tr><th>#8 W0.30 G0.25</th><td>100.0&nbsp;mV · OL</td></tr>
+        <tr><th>Fit</th><td>t&nbsp;=&nbsp;34.0&nbsp;±&nbsp;0.7&nbsp;µm. Δw&nbsp;=&nbsp;−53&nbsp;±&nbsp;6&nbsp;µm (traces wider than drawn), within ±2&nbsp;% on every width</td></tr>
+      </tbody>
+    </table>
+    <p>The extra copper is about 25&nbsp;µm per edge, which fits the 30&nbsp;µm stroke inset. The five 0.30&nbsp;mm traces are within 1.2&nbsp;% of each other across gaps from 0.10 to 0.30&nbsp;mm. In the dose model the 0.10&nbsp;mm gap gets about 1.5× the dose of the others, since its drawn channel is only 40&nbsp;µm and every stroke collapses to a dot, but it still isolates and its trace isn't narrower. The rings around the big pads and tabs were the last copper to clear, probably because the bigger copper pulls the heat away.</p>
+    <div class="figrow n1"><figure><img src="turns.jpg" alt="Grid of macro photos of U-turns in laser-isolated traces of different widths and gaps" width="1400" height="713" loading="lazy"><figcaption>Fig. 3 — Run 4 inner U-turns: width series (top), gap series (bottom), 0.5&nbsp;mm scale bars</figcaption></figure></div>
+
+    <h2><span>Run 5: beam comp and gap</span><time datetime="2026-11-18">2026-11-18</time></h2>
+    <p>A new coupon to pin down beam comp for Serpentine: single strips at three comp values, pairs of 0.30&nbsp;mm strips at four gaps, and a 2.0&nbsp;mm reference strip to set the sheet resistance. Each strip is 50.8&nbsp;mm between taps. Fit: R = Rs · L/(W + comp + 2e), with Rs from the reference strip.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>1 · W0.30 comp 0.01</th><td>36.7&nbsp;mV at 0.5&nbsp;A</td></tr>
+        <tr><th>3 · W0.30 comp 0.00</th><td>39.1&nbsp;mV</td></tr>
+        <tr><th>5 · W0.30 comp 0.02</th><td>37.6&nbsp;mV</td></tr>
+        <tr><th>2 · W0.15 comp 0.01</th><td>70.2&nbsp;mV</td></tr>
+        <tr><th>6 · W0.20 comp 0.01</th><td>56.5&nbsp;mV</td></tr>
+        <tr><th>4 · W1.00 comp 0.01</th><td>12.0&nbsp;mV</td></tr>
+        <tr><th>7A / 7B · G0.10</th><td>40.8 / 40.9&nbsp;mV</td></tr>
+        <tr><th>8A / 8B · G0.15</th><td>41.0 / 41.1&nbsp;mV</td></tr>
+        <tr><th>9A / 9B · G0.20</th><td>40.9 / 40.8&nbsp;mV</td></tr>
+        <tr><th>10A / 10B · G0.30</th><td>40.7 / 39.9&nbsp;mV</td></tr>
+        <tr><th>11 · W2.00 reference</th><td>23.7&nbsp;mV at 2.0&nbsp;A (supply display; readings unstable)</td></tr>
+        <tr><th>Result</th><td>Top copper width = drawn + about 1.2&nbsp;×&nbsp;comp + 4&nbsp;µm (12&nbsp;µm per 0.01&nbsp;mm of comp). Every gap about 15&nbsp;µm under drawn at the top. Copper 34–37&nbsp;µm across this one blank, so predictions are ±5&nbsp;%</td></tr>
+      </tbody>
+    </table>
+    <p>The copper walls slope, so the bare opening down at the FR4 is smaller than the gap at the top: a drawn 0.10&nbsp;mm gap is about 50&nbsp;µm at the bottom and 0.20&nbsp;mm is about 160&nbsp;µm. All gaps down to 0.10&nbsp;mm still isolate. With the traces landing about 4&nbsp;µm over drawn at zero comp, beam comp went to 0.00&nbsp;mm. The back of this blank got large cleared windows, which needed 130 passes to clear.</p>
+
+    <h2><span>What the numbers say</span></h2>
+    <p>The copper on these blanks is 33–37&nbsp;µm, close to nominal 1&nbsp;oz, and it varies by a few microns across one board. Every coupon isolated at every gap down to 0.10&nbsp;mm, and 0.15&nbsp;mm traces are continuous on all of them. With Serpentine at zero beam comp the traces land within a few microns of drawn, so 0.3&nbsp;mm / 0.3&nbsp;mm stays my standard rule for the margin, and 0.15&nbsp;mm traces and 0.10&nbsp;mm gaps are fine where a part needs them.</p>
+  </article>
+
+  <footer class="titleblock">
+    <div class="tb-cell tb-wide"><span>Title</span>Kelvin trace testing</div>
+    <div class="tb-cell"><span>Drawn</span>C. Brown</div>
+    <div class="tb-cell"><span>Back</span><a href="/">cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Contact</span><a href="mailto:cooper@cooperbrown.org">cooper@cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Rev</span>2026-11</div>
+    <div class="tb-cell"><span>Section</span><a href="/notes/">Notes</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -132,6 +132,47 @@
   ],
   "notes": [
     {
+      "slug": "lens-driver-board",
+      "title": "A USB driver board for a motorized zoom lens: XIAO RP2040 + DRV8871",
+      "date": "2026-11-23",
+      "related": [
+        "open-rocket-tracker",
+        "laser-pcbs"
+      ],
+      "summary": "A USB-C board that drives the zoom, focus and iris motors of a Computar H10Z0812MP lens: XIAO RP2040, TLV61046A 5&rarr;8&nbsp;V boost, three DRV8871s. Pinouts, two layouts, bench tests.",
+      "description": "USB driver for a motorized CCTV zoom lens (Computar H10Z0812MP): XIAO RP2040, 5→8 V boost, 3× DRV8871. Pinouts, crimp table, v1 vs v2 layout and bench tests."
+    },
+    {
+      "slug": "laser-pcb-camera-alignment",
+      "title": "Aligning UV laser PCB cuts to fiducials with the laser's camera",
+      "date": "2026-11-20",
+      "related": [
+        "laser-pcbs"
+      ],
+      "summary": "Why the via-grid photo fit failed, copper X-corner fiducials, the burn-and-measure correction loop, my own camera calibration, and why everything happens at a <strong>Z approached from below</strong>.",
+      "description": "Aligning UV laser PCB isolation cuts to copper fiducials with the laser's own camera: burned X-corner marks, affine correction, focus and head-tilt data."
+    },
+    {
+      "slug": "laser-pcb-kelvin-trace-testing",
+      "title": "Measuring laser-cut PCB traces with 4-wire Kelvin coupons",
+      "date": "2026-11-18",
+      "related": [
+        "laser-pcbs"
+      ],
+      "summary": "Every 4-wire Kelvin coupon I cut: raw millivolt readings, copper thickness and width fits per board, and <strong>0.10&nbsp;mm gaps</strong> isolating on every one.",
+      "description": "Measuring laser-isolated PCB traces with 4-wire Kelvin coupons: copper thickness, width loss and 0.10 mm gap isolation across five UV laser test boards."
+    },
+    {
+      "slug": "uv-laser-pcb-isolation-settings",
+      "title": "UV laser PCB isolation settings and pass sweep",
+      "date": "2026-11-15",
+      "related": [
+        "laser-pcbs"
+      ],
+      "summary": "The first tests behind my laser-cut PCBs: a one-factor sweep, the 20–50 pass ladder, pad openings and labels on an <strong>xTool F2 Ultra UV</strong>, and how the copper recipe moved to my own G-code.",
+      "description": "UV laser PCB isolation settings for an xTool F2 Ultra UV: one-factor sweep, a 20 to 50 pass ladder, beam comp, pad openings and labels, with measured widths."
+    },
+    {
       "slug": "uv-laser-cutting-carbon-fiber",
       "title": "Cutting carbon fiber sheet with a UV laser",
       "date": "2026-10-06",
@@ -143,7 +184,9 @@
       "slug": "carbon-over-printed-cores",
       "title": "Carbon fiber over 3D-printed cores",
       "date": "2024-12-10",
-      "related": ["flying-wing"],
+      "related": [
+        "flying-wing"
+      ],
       "summary": "Vacuum-bagging 2K twill carbon over ASA-Aero cores for crash-tolerant UAV airframes, and what changed between the first and second wing.",
       "description": "Reinforcing 3D-printed UAV parts with a single layer of vacuum-bagged carbon fiber over ASA-Aero cores: infill, peel ply and surface finish lessons from test wings to a full airframe."
     }
