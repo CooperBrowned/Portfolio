@@ -318,6 +318,8 @@ def wb_gains():
     lin = vlog_rgb(a)
     vals = torch.cat([lin[:, y0:y1, x0:x1].reshape(3, -1) for x0, y0, x1, y1 in cfg['neutral']], 1)
     s = vals.median(dim=1).values.double().cpu().numpy()
+    if cfg.get('color') == 'none':        # camera colour as recorded: no calibration, no white balance
+        print('colour correction off'); return torch.eye(3, device=dev), lin
     if 'calib' in cfg:
         K = np.array(json.load(open(cfg['calib']))['K'])
         # Unknowns: gains on R and G, and a black-level offset on blue (blue sits at the noise floor behind the
@@ -327,6 +329,10 @@ def wb_gains():
         g = np.linalg.solve(A, L * np.ones(3) - K[:, 2] * s[2])
         M = K @ np.diag([g[0], g[1], 1.0]); OFF = torch.tensor([0, 0, g[2]], dtype=torch.float32, device=dev)[:, None, None]
         print('neutral', s.round(4), 'gains', g[:2].round(3), 'blue offset', round(g[2], 4), '-> grey', (M @ (s + np.array([0, 0, g[2]]))).round(4))
+        amt = cfg.get('color_amount', 1.0)   # partway correction: blend the matrix and offset toward "as recorded"
+        if amt < 1.0:
+            M = amt * M + (1 - amt) * np.eye(3); OFF = OFF * amt
+            print(f'colour correction at {amt:.0%}')
         globals()['BLUE_OFF'] = OFF
     else:
         M = np.diag(s.mean() / s)

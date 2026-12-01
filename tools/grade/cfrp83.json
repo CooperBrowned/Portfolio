@@ -42,6 +42,7 @@
  "decode": "cpu",
  "nlm": 3.0,
  "cast_sigma": 60,
- "cast_strength": 1.0,
- "downscale": "area"
+ "cast_strength": 0,
+ "downscale": "area",
+ "color": "none"
 }
