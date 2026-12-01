@@ -32,7 +32,7 @@
       "featured": 5,
       "page": true,
       "description": "Laser isolation PCB with a UV galvo laser: real settings, 0.10 mm isolation, camera alignment to copper fiducials, stencil cut in-house, hotplate reflow.",
-      "media": {"img": "/img/p/laser-pcbs.jpg", "alt": "Laser-isolated PCB test coupons"},
+      "media": {"video": "/projects/laser-pcbs/laser-copper.mp4", "poster": "/projects/laser-pcbs/laser-copper.jpg", "alt": "Timelapse of the UV laser cutting traces, pads and labels into a green PCB blank"},
       "summary": "Standard ground-pour blanks with circuits cut in-house by UV laser, aligned by camera to fiducials. 0.10&nbsp;mm isolation."
     },
     {

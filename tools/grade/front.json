@@ -82,7 +82,7 @@
  ],
  "exposure": 1.1,
  "stabilize": true,
- "jobs": 6,
+ "jobs": 3,
  "calib_out": "tools/grade/calib_window.json",
  "anchors": {
   "steel": [
@@ -113,5 +113,7 @@
     830
    ]
   ]
- }
+ },
+ "avg_frames": 12,
+ "chroma_nr": 2.5
 }

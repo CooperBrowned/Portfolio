@@ -42,7 +42,7 @@ def times():
 def decode(t):
     x, y, w, h = cfg['crop']
     cmd = [FF, '-v', 'error', '-hwaccel', 'cuda', '-hwaccel_output_format', 'cuda', '-ss', f'{t:.3f}', '-i', cfg['src'],
-           '-frames:v', '1', '-an', '-vf',
+           '-frames:v', str(cfg.get('avg_frames', 1)), '-an', '-vf',
            f'scale_cuda={round(5952 * W / w)}:{round(3968 * H / h)}:format=p010le,hwdownload,format=p010le,'
            f'crop={W}:{H}:{round(x * W / w)}:{round(y * H / h)},format=yuv444p16le',
            '-f', 'rawvideo', '-']
@@ -67,9 +67,10 @@ def frames(ts=None):
             nxt = next(it, None)
             if nxt: q.append((nxt[0], ex.submit(decode, nxt[1])))
             a = np.frombuffer(raw, np.uint16)
-            if a.size != W * H * 3:
+            n = a.size // (W * H * 3)
+            if n == 0:
                 print('short frame at', ts[i], a.size); continue
-            yield i, a.reshape(3, H, W)
+            yield i, a[:n * W * H * 3].reshape(n, 3, H, W)
 
 
 def free_gb(need=6.0):
@@ -102,6 +103,35 @@ def vlog_to_linear(v):
 def srgb_to_linear(c):
     c = np.asarray(c, np.float64) / 255.0
     return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def linear_mean(a):
+    """Average a burst of consecutive frames in linear light: the board is still over half a second, so noise
+    drops by sqrt(n) and nothing smears (the laser spot becomes a short streak)."""
+    acc = None
+    for f in a:
+        l = vlog_to_linear(yuv_to_vlog_rgb(f))
+        acc = l if acc is None else acc + l
+    return acc / len(a)
+
+
+def gauss_blur(x, sigma):
+    r = int(3 * sigma + 0.5); k = torch.arange(-r, r + 1, device=dev, dtype=torch.float32)
+    k = torch.exp(-0.5 * (k / sigma) ** 2); k = k / k.sum()
+    c = x.shape[0]
+    x = F.conv2d(F.pad(x[None], (r, r, 0, 0), mode='replicate'), k.view(1, 1, 1, -1).repeat(c, 1, 1, 1), groups=c)
+    x = F.conv2d(F.pad(x, (0, 0, r, r), mode='replicate'), k.view(1, 1, -1, 1).repeat(c, 1, 1, 1), groups=c)
+    return x[0]
+
+
+def chroma_nr(img, sigma):
+    """Blur colour, keep luma: the noise left after rebuilding blue is mostly colour speckle."""
+    if sigma <= 0: return img
+    Y = 0.2126 * img[0] + 0.7152 * img[1] + 0.0722 * img[2]
+    cb, cr = gauss_blur(torch.stack([img[2] - Y, img[0] - Y]), sigma)
+    r, b = Y + cr, Y + cb
+    g = (Y - 0.2126 * r - 0.0722 * b) / 0.7152
+    return torch.stack([r, g, b])
 
 
 def tone(x):
@@ -195,14 +225,14 @@ def main():
     WB = M = None; ref_feat = None; expo = cfg.get('exposure', 1.0)
     # Fit the colour on one frame where everything is visible (pads opened), then grade all frames with it
     _, a = next(frames([cfg.get('fit_time', cfg['end'])]))
-    K, neu = fit_colour(vlog_to_linear(yuv_to_vlog_rgb(a)))
+    K, neu = fit_colour(linear_mean(a))
     ts = times()
     if PREVIEW:
         ts = [ts[0], ts[len(ts) // 2], cfg.get('fit_time', ts[-1])]
     for i, a in frames(ts):
-        lin = vlog_to_linear(yuv_to_vlog_rgb(a))
+        lin = linear_mean(a)
         c = torch.einsum('ij,jhw->ihw', K, lin) * expo
-        img = tone(c)
+        img = chroma_nr(tone(c), cfg.get('chroma_nr', 2.5))
         if cfg.get('stabilize', True):
             f = gray_feat(img)
             if ref_feat is None: ref_feat = f
