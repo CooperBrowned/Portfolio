@@ -1,12 +1,21 @@
 # Old site (2024) page URLs -> their pages on the new site
 /Autonomous%20Drone%20Software    /projects/flying-wing/            301
+/Autonomous%20Drone%20Software/   /projects/flying-wing/            301
 /Invincible%20Aerostructures      /notes/carbon-over-printed-cores/ 301
+/Invincible%20Aerostructures/     /notes/carbon-over-printed-cores/ 301
 /projects/carbon-aerostructures/  /notes/carbon-over-printed-cores/ 301
 /Aerodynamic%20Guided%20Parachute /projects/guided-payload/         301
+/Aerodynamic%20Guided%20Parachute/ /projects/guided-payload/         301
 /L1%20High%20Power%20Rocket       /projects/mach-burrito/           301
+/L1%20High%20Power%20Rocket/      /projects/mach-burrito/           301
 /Highest%20Performing%20Truss     /projects/truss/                  301
+/Highest%20Performing%20Truss/    /projects/truss/                  301
 /OTV%20Robot%20Finalist           /projects/otv/                    301
+/OTV%20Robot%20Finalist/          /projects/otv/                    301
 /Rotor%20Guided%20Parachute       /projects/                        301
+/Rotor%20Guided%20Parachute/      /projects/                        301
 /Local%20AI%20Chatbot             /projects/                        301
+/Local%20AI%20Chatbot/            /projects/                        301
 /Portfolio%20Website              /                                 301
+/Portfolio%20Website/             /                                 301
 /Resume.pdf                       /resume.pdf                       301
