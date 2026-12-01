@@ -102,17 +102,13 @@
       <tbody>
         <tr><th>Toolpath</th><td>Each aperture traced as 3 closed loops 20&nbsp;µm apart, the outer one 17&nbsp;µm (half a single-loop kerf) inside the edge. The loops are joined laser-on into one path per aperture and sent as a raster block. About 70&nbsp;µm of kerf</td></tr>
         <tr><th>Settings</th><td>1000&nbsp;mm/s, 100&nbsp;%, 40&nbsp;kHz</td></tr>
-        <tr><th>Passes</th><td>300 per job. Each pass visits all 83 apertures once, nearest first: 1549&nbsp;mm of path per pass</td></tr>
+        <tr><th>Passes</th><td>300. Each pass visits all 83 apertures once, nearest first: 1549&nbsp;mm of path per pass</td></tr>
         <tr><th>Estimate</th><td>About 14&nbsp;min: 7.7&nbsp;min cutting, 1.3&nbsp;min laser-off travel, about 5&nbsp;min of per-move and switch-on overhead</td></tr>
         <tr><th>Why 300</th><td>Scaled from the 390-pass breakthrough with a dose model, which gave 235–305. This was the first cut of this toolpath</td></tr>
       </tbody>
     </table>
     <div class="figrow n1"><figure><video src="stencil-cut.mp4" poster="stencil-cut.jpg" width="800" height="600" autoplay muted loop playsinline preload="metadata" aria-label="Sped-up video of the laser cutting stencil apertures in stainless sheet held in the jig"></video><figcaption>Fig. 4 — Cutting the v2 stencil, 7&nbsp;minutes sped up</figcaption></figure></div>
-    <p>438&nbsp;s into the job, roughly 130–150 of the 300 passes, I realised there was nothing under the steel to stop the beam reaching the laser bed once it broke through. I paused and cancelled the job, lifted the jig and put a plate under it. By then the three driver thermal pads and a number of the small apertures were through, with their slugs gone.</p>
-    <p>The jig now sat about 0.9&nbsp;mm higher, so the head went from Z&nbsp;9.576 to 10.50, again from below, and the steel read the same depth as before to 0.04&nbsp;mm. To cut into the half-cut apertures, the new pass has to land within a few tens of microns of the old one. I burned two more marks in the other two window corners and measured all four. The two old marks give how the steel moved, and the two new ones give where the laser points now. The pattern had moved about 22&nbsp;mm and turned 0.18°. The two pairs agreed on scale to 0.09&nbsp;% (about 19&nbsp;µm at the board edge), so I fitted the move as a pure shift and rotation, with an expected overlap error of 20–30&nbsp;µm against the 70&nbsp;µm kerf.</p>
-    <p>One trap: the clamp looks the same turned 180°, and so do two marks in opposite corners, so the fit was free to label the corners either way round. The half-cut apertures aren't symmetric, though. Edge strength along the expected outlines was 26.9 one way and 73.8 the other (5.9 on plain steel), which showed the fit had picked the wrong labelling. Corrected, the same 300-pass job went back on at the new position, and I stopped it by eye once the last slugs had dropped.</p>
-    <div class="figrow n2 even"><figure><img src="reregister.jpg" alt="Laser camera view of the half-cut stencil with the re-registered aperture outlines drawn over the partly cut apertures" width="1000" height="1000" loading="lazy"><figcaption>Fig. 5 — After the move: the re-registered outlines over the half-cut apertures</figcaption></figure><figure><img src="reregister-drivers.jpg" alt="Close-up of red aperture outlines sitting on the half-cut driver pin and thermal pad apertures" width="1000" height="1000" loading="lazy"><figcaption>Fig. 6 — The same overlay on the driver pads</figcaption></figure></div>
-    <div class="figrow n1"><figure><img src="stencil-in-clamp.jpg" alt="The cut stainless stencil in the black printed top clamp, with four fiducial pockets and burned marks in the window corners" width="1400" height="1132" loading="lazy"><figcaption>Fig. 7 — The finished v2 stencil in the Jig V4 top clamp, with its fiducial pockets and the four burned marks</figcaption></figure></div>
+    <div class="figrow n1"><figure><img src="stencil-in-clamp.jpg" alt="The cut stainless stencil in the black printed top clamp, with four fiducial pockets and burned marks in the window corners" width="1400" height="1132" loading="lazy"><figcaption>Fig. 5 — The finished v2 stencil in the Jig V4 top clamp, with its fiducial pockets and burned marks</figcaption></figure></div>
 
     <h2><span>Aperture size</span></h2>
     <p>The apertures are the pads' F.Paste shapes from KiCad at 1:1. The boards carry no paste margin and the stencil tools add no reduction. The contour cut rounds the corners slightly.</p>
@@ -137,12 +133,12 @@
         <tr><th>Stencil 2 · v2</th><td>Printed the same day it was cut. The XIAO's self check passed 33 of 33, and all three motor channels switch both ways at J1</td></tr>
       </tbody>
     </table>
-    <div class="figrow n1"><figure><img src="on-board.jpg" alt="The stencil clamp held over the board, with copper pads showing through every aperture" width="1400" height="1183" loading="lazy"><figcaption>Fig. 8 — The v2 stencil over its board in the jig, pads showing through the apertures</figcaption></figure></div>
+    <div class="figrow n1"><figure><img src="on-board.jpg" alt="The stencil clamp held over the board, with copper pads showing through every aperture" width="1400" height="1183" loading="lazy"><figcaption>Fig. 6 — The v2 stencil over its board in the jig, pads showing through the apertures</figcaption></figure></div>
 
     <h2><span>Through-lit</span><time datetime="2026-11-23">2026-11-23</time></h2>
     <p>After the cut I lit the stencil from behind, still in its clamp. Every aperture is open, the corners are rounded by the loop cut, and the slugs are all gone.</p>
-    <div class="figrow n1"><figure><img src="backlit.jpg" alt="The stencil in its clamp lit from behind, every aperture glowing white against the dark steel" width="1400" height="1120" loading="lazy"><figcaption>Fig. 9 — The v2 stencil lit from behind</figcaption></figure></div>
-    <div class="figrow n1"><figure><img src="backlit-detail.jpg" alt="Close-up of the lit apertures: rows of thin driver pin openings around three larger thermal pad openings" width="1400" height="700" loading="lazy"><figcaption>Fig. 10 — The densest area at full resolution: the three drivers' 0.6&nbsp;mm pins and 2.6&nbsp;×&nbsp;3.1&nbsp;mm thermal pads</figcaption></figure></div>
+    <div class="figrow n1"><figure><img src="backlit.jpg" alt="The stencil in its clamp lit from behind, every aperture glowing white against the dark steel" width="1400" height="1120" loading="lazy"><figcaption>Fig. 7 — The v2 stencil lit from behind</figcaption></figure></div>
+    <div class="figrow n1"><figure><img src="backlit-detail.jpg" alt="Close-up of the lit apertures: rows of thin driver pin openings around three larger thermal pad openings" width="1400" height="700" loading="lazy"><figcaption>Fig. 8 — The densest area at full resolution: the three drivers' 0.6&nbsp;mm pins and 2.6&nbsp;×&nbsp;3.1&nbsp;mm thermal pads</figcaption></figure></div>
   </article>
 
   <footer class="titleblock">
