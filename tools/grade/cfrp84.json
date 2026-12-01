@@ -1,0 +1,43 @@
+{
+ "src": "H:/DCIM/117_PANA/P1177684.MOV",
+ "out": "C:/Users/coope/AppData/Local/Temp/claude/87ebb26090c20a4a/c8a647a2-4904-4211-823c-afcda5a509af/scratchpad/cfrp2/cfrp84.mp4",
+ "start": 0,
+ "end": 28,
+ "crop": [
+  0,
+  0,
+  5952,
+  3968
+ ],
+ "work": [
+  1344,
+  896
+ ],
+ "size": [
+  1200,
+  800
+ ],
+ "neutral": [
+  [
+   40,
+   560,
+   520,
+   880
+  ]
+ ],
+ "neutral_time": 5,
+ "exposure": 1.0,
+ "smooth_s": "lock",
+ "cq": 26,
+ "calib": "tools/grade/calib_window.json",
+ "ref_frame": 336,
+ "chroma_sigma": 2.5,
+ "trim": [
+  8,
+  27
+ ],
+ "tnr_r": 3,
+ "tnr_s": 2.5,
+ "track_model": "affine",
+ "decode": "cpu"
+}

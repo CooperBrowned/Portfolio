@@ -11,10 +11,10 @@
   <meta property="og:title" content="Cutting carbon fiber sheet with a UV laser · Cooper Brown">
   <meta property="og:description" content="How I cut 1 mm carbon fiber sheet clean through on an xTool F2 Ultra UV laser: 60 passes at 500 mm/s with wobble and stepwise focus descent. Full settings and kerf offsets.">
   <meta property="og:url" content="https://cooperbrown.org/notes/uv-laser-cutting-carbon-fiber/">
-  <meta property="og:image" content="https://cooperbrown.org/notes/uv-laser-cutting-carbon-fiber/cutting.jpg">
+  <meta property="og:image" content="https://cooperbrown.org/notes/uv-laser-cutting-carbon-fiber/cut-macro.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script src="/zoom.js" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cutting carbon fiber sheet with a UV laser", "description": "How I cut 1 mm carbon fiber sheet clean through on an xTool F2 Ultra UV laser: 60 passes at 500 mm/s with wobble and stepwise focus descent. Full settings and kerf offsets.", "image": "https://cooperbrown.org/notes/uv-laser-cutting-carbon-fiber/cutting.jpg", "url": "https://cooperbrown.org/notes/uv-laser-cutting-carbon-fiber/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}, "datePublished": "2026-10-06"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cutting carbon fiber sheet with a UV laser", "description": "How I cut 1 mm carbon fiber sheet clean through on an xTool F2 Ultra UV laser: 60 passes at 500 mm/s with wobble and stepwise focus descent. Full settings and kerf offsets.", "image": "https://cooperbrown.org/notes/uv-laser-cutting-carbon-fiber/cut-macro.jpg", "url": "https://cooperbrown.org/notes/uv-laser-cutting-carbon-fiber/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}, "datePublished": "2026-10-06"}</script>
 <!-- /build:head -->
   <link rel="icon" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
 <!-- /build:note-context -->
 
     <p class="lede">A UV laser will cut 1&nbsp;mm carbon fiber plate all the way through. This airfoil rib, with 133&nbsp;mm chord and 11 lightening holes, came out clean in about 30 minutes on an xTool F2 Ultra UV. These are the settings I used.</p>
-    <div class="figrow n1"><figure><video src="cutting.mp4" poster="cutting.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="UV laser cutting through carbon fiber sheet"></video><figcaption>Fig. 1 — Partway through the 60 passes</figcaption></figure></div>
+    <div class="figrow n1"><figure><div class="vframe"><video src="cut-macro.mp4" poster="cut-macro.jpg" width="1200" height="800" autoplay muted loop playsinline preload="metadata" aria-label="Macro of the UV laser making the last passes around a triangular lightening hole in carbon fiber sheet until the cut-out drops"></video></div><figcaption>Fig. 1 — The last passes on one lightening hole, until the piece drops out (real time, stabilized)</figcaption></figure></div>
 
     <h2><span>Settings</span></h2>
     <p>Everything is a user-defined <em>Cut</em> in xTool Studio. Two things make it work: a wobble pattern, which widens the kerf so debris can leave the cut, and a focus that steps down as the cut gets deeper.</p>
@@ -58,11 +58,12 @@
       </tbody>
     </table>
     <p>It got through 1&nbsp;mm rather easily, so 60 passes probably has some margin. If you're tuning this for your own material, start here and take passes away.</p>
+    <div class="figrow n1"><figure><div class="vframe"><video src="cut-macro2.mp4" poster="cut-macro2.jpg" width="1200" height="800" autoplay muted loop playsinline preload="metadata" aria-label="Macro of the UV beam tracing the outline of the next triangular hole in carbon fiber sheet"></video></div><figcaption>Fig. 2 — The beam tracing another hole, one pass after another</figcaption></figure></div>
 
     <h2><span>Why it takes longer than the speed suggests</span></h2>
     <p>The outline is 279.5&nbsp;mm and the 11 holes add another 365.8&nbsp;mm, about 620&nbsp;mm of cut after the kerf offsets. At 500&nbsp;mm/s that sounds quick, but each wobble circle is π&nbsp;×&nbsp;0.5&nbsp;=&nbsp;1.57&nbsp;mm of beam path for every 0.15&nbsp;mm the cut advances, about 10.5 times the contour length. That works out to around 6.5&nbsp;m of beam travel per pass and about 13 minutes of beam time for 60 passes.</p>
     <p>The real job took about 30 minutes, roughly 2.3 times that. The galvo most likely slows down for the tight 0.25&nbsp;mm-radius wobble circles, and each of the 60 focus steps adds a little time.</p>
-    <div class="figrow n2 portrait"><figure><img src="01.jpg" alt="The finished carbon fiber airfoil rib with 11 lightening holes" width="1050" height="1400" loading="lazy"><figcaption>Fig. 2 — The finished rib</figcaption></figure><figure><video src="rib.mp4" poster="rib.jpg" width="540" height="960" autoplay muted loop playsinline preload="metadata" aria-label="Picking up the cut rib"></video><figcaption>Fig. 3 — Out of the sheet</figcaption></figure></div>
+    <div class="figrow n2" style="--cols: 0.750fr 0.562fr"><figure><img src="01.jpg" alt="The finished carbon fiber airfoil rib with 11 lightening holes" width="1050" height="1400" loading="lazy"><figcaption>Fig. 3 — The finished rib</figcaption></figure><figure><div class="vframe"><video src="rib.mp4" poster="rib.jpg" width="540" height="960" autoplay muted loop playsinline preload="metadata" aria-label="Picking up the cut rib"></video></div><figcaption>Fig. 4 — Out of the sheet</figcaption></figure></div>
 
     <h2><span>Compared with steel</span></h2>
     <p>For scale: the same laser takes about 390 passes to get through 0.1&nbsp;mm 304 stainless with a raster cut. Per millimeter of depth, this carbon needed roughly 1/45 of the energy the stainless did. Carbon fiber is a very reasonable thing to cut on a UV laser. Thick steel is not.</p>
