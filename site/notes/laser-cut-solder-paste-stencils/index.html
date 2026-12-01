@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cutting solder paste stencils from 0.1 mm stainless on a UV laser · Cooper Brown</title>
+  <!-- build:head -->
+  <meta name="description" content="Cutting 0.1 mm 304 stainless solder paste stencils on a UV galvo laser: pass tests, ring raster vs contour loops, camera alignment with burned marks.">
+  <link rel="canonical" href="https://cooperbrown.org/notes/laser-cut-solder-paste-stencils/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cutting solder paste stencils from 0.1 mm stainless on a UV laser · Cooper Brown">
+  <meta property="og:description" content="Cutting 0.1 mm 304 stainless solder paste stencils on a UV galvo laser: pass tests, ring raster vs contour loops, camera alignment with burned marks.">
+  <meta property="og:url" content="https://cooperbrown.org/notes/laser-cut-solder-paste-stencils/">
+  <meta property="og:image" content="https://cooperbrown.org/notes/laser-cut-solder-paste-stencils/jig-v2-camera.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cutting solder paste stencils from 0.1 mm stainless on a UV laser", "description": "Cutting 0.1 mm 304 stainless solder paste stencils on a UV galvo laser: pass tests, ring raster vs contour loops, camera alignment with burned marks.", "image": "https://cooperbrown.org/notes/laser-cut-solder-paste-stencils/jig-v2-camera.jpg", "url": "https://cooperbrown.org/notes/laser-cut-solder-paste-stencils/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}, "datePublished": "2026-11-18"}</script>
+<!-- /build:head -->
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <a class="name" href="/">Cooper Brown</a>
+    <nav>
+      <a href="/notes/">← All notes</a>
+    </nav>
+  </header>
+
+  <article class="article">
+    <h1>Cutting solder paste stencils from 0.1&nbsp;mm stainless on a UV laser</h1>
+  <!-- build:note-context -->
+    <p class="context"><span>Note</span><time datetime="2026-11-18">2026-11-18</time><span>Part of <a href="/projects/laser-pcbs/">Laser-isolated PCBs</a></span></p>
+<!-- /build:note-context -->
+
+    <p class="lede">I cut the paste stencils for my <a href="/projects/laser-pcbs/">laser-isolated PCBs</a> on the same xTool F2 Ultra UV that cuts the boards, out of 0.1&nbsp;mm 304 stainless shim. I've made two, both for the <a href="/notes/lens-driver-board/">lens driver</a>. The first was a 0.2&nbsp;mm ring raster at 500 passes, about 45 minutes of laser time for the apertures. The second traced each aperture as three thin loops, in a job estimated at 14 minutes. Both were placed with black marks burned on the steel and measured with the laser's own camera, the same way I <a href="/notes/laser-pcb-camera-alignment/">align the board cuts</a>.</p>
+
+    <h2><span>The steel</span></h2>
+    <table class="spec">
+      <tbody>
+        <tr><th>Material</th><td>304 stainless shim stock, full-hard temper</td></tr>
+        <tr><th>Thickness</th><td>0.004″ (0.1&nbsp;mm)</td></tr>
+        <tr><th>Stock</th><td>6″&nbsp;×&nbsp;50″ roll, $19.92 on Amazon</td></tr>
+        <tr><th>Paste</th><td>Sn63/Pb37, Type&nbsp;4 powder, no-clean (melts at 183&nbsp;°C)</td></tr>
+      </tbody>
+    </table>
+    <p>Foil thickness sets how much paste each pad gets. Nothing on these boards is fine pitch: the tightest parts are the SOT-23-6 boost chip at 0.95&nbsp;mm and the DRV8871 drivers at 1.27&nbsp;mm. The smallest aperture, 0.6&nbsp;×&nbsp;1.33&nbsp;mm, has an area ratio of about 2.2 in this foil, well above the usual 0.66 minimum for clean release.</p>
+
+    <h2><span>How many passes</span><time datetime="2026-11-18">2026-11-18</time></h2>
+    <p>Before cutting a real stencil I cut 10&nbsp;×&nbsp;10&nbsp;mm square rings, 0.2&nbsp;mm wide, near the corners of a sheet taped onto aluminium. I used my copper isolation recipe with more passes.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Recipe</th><td>1000&nbsp;mm/s, 100&nbsp;%, 40&nbsp;kHz, 300&nbsp;lines/cm, raster at 22.5&nbsp;+&nbsp;45n°</td></tr>
+        <tr><th>Test A</th><td>300 passes: not through</td></tr>
+        <tr><th>Test B</th><td>500 passes: through at about 150&nbsp;s of a 192&nbsp;s job on the laser's timer, so about 390 passes</td></tr>
+        <tr><th>Focus</th><td>Left at the PCB height; not re-set for the steel</td></tr>
+      </tbody>
+    </table>
+    <p>That's about four times the 100 passes my copper isolation gets, for roughly three times the thickness (0.1&nbsp;mm of steel against about 35&nbsp;µm of copper).</p>
+
+    <h2><span>Stencil 1: ring raster</span><time datetime="2026-11-18">2026-11-18</time></h2>
+    <p>The steel is held in a printed jig, Stencil Jig v2: a base with a 45.8&nbsp;mm pocket for the 45.72&nbsp;mm board, a 1&nbsp;mm lower frame and a 4.05&nbsp;mm top clamp, all 69.8&nbsp;mm square, with a 48&nbsp;mm window, two 4&nbsp;mm dowels and M3 screws. The stencil is a 53&nbsp;mm square in a 0.05&nbsp;mm recess under the top clamp. The jig centre is the board centre, so the board's KiCad coordinates are the jig's.</p>
+    <p>To place the cut, the laser's camera finds the top clamp from its holes: 16 matched the CAD, with a median residual of 125&nbsp;µm and 0.84° of rotation. The camera sits about 460&nbsp;mm up and 180&nbsp;mm north of the jig, so the top of the 4.05&nbsp;mm clamp shows up about 1.6&nbsp;mm south of where it really is. The fit moves each hole back along its camera ray to its real height first. Then the laser burns four black X-corners on the steel at ±20&nbsp;mm, each two 1.5&nbsp;mm squares with a 0.5&nbsp;mm gap, using the true black from my stainless colour palette: 70&nbsp;%, 800&nbsp;mm/s, 150&nbsp;kHz, 800&nbsp;lines/cm, four cross-hatched passes, in focus.</p>
+    <div class="figrow n1"><figure><img src="jig-v2-camera.jpg" alt="Laser camera view of the purple stencil jig with its clamp holes circled in red, the window outlined in green and the planned apertures in blue" width="840" height="840" loading="lazy"><figcaption>Fig. 1 — Stencil Jig v2 in the laser's camera: fitted clamp holes (red), window (green), planned apertures (blue)</figcaption></figure></div>
+    <table class="spec">
+      <tbody>
+        <tr><th>Lighting</th><td>The matte black reads darker than the mirror steel only under the back fill light. Under 50/50 or the front light it reads brighter, and those reads scattered by ±0.7&nbsp;mm, so I didn't use them</td></tr>
+        <tr><th>TL · BL · BR</th><td>+13/−86, +15/−88, +13/−14&nbsp;µm from aim (x/y)</td></tr>
+        <tr><th>TR</th><td>Too faint to read under the back light</td></tr>
+        <tr><th>Correction</th><td>Translation only: the mean of the three good marks, +14/−63&nbsp;µm</td></tr>
+      </tbody>
+    </table>
+    <table class="spec">
+      <tbody>
+        <tr><th>Toolpath</th><td>Apertures 0.8&nbsp;mm and wider (53): a 0.2&nbsp;mm ring inside the edge, raster-filled, so the middle drops out as a slug. Narrower ones (30, the 0.6&nbsp;mm driver and boost-chip pins) rastered solid</td></tr>
+        <tr><th>Settings</th><td>The copper recipe above. Strokes stop 30&nbsp;µm in from each edge and are joined laser-on into one zigzag</td></tr>
+        <tr><th>Passes</th><td>Strip 1 (left third): 425, then a 75-pass top-up to 500. Strips 2–3: 500, in one 105&nbsp;MB file</td></tr>
+        <tr><th>Laser time</th><td>About 45&nbsp;min for the apertures</td></tr>
+        <tr><th>Where it went</th><td>Strips 2–3: burning 58&nbsp;%, per-move overhead 33&nbsp;% (5.8 million moves, median burned stroke 95&nbsp;µm), laser-off travel and switch-ons 9&nbsp;%</td></tr>
+      </tbody>
+    </table>
+    <p>The ring is slow two ways. Rastering a 0.2&nbsp;mm band makes tiny strokes, so a third of the time is per-move overhead. And it removes about three times the steel that a 70&nbsp;µm kerf would.</p>
+
+    <h2><span>Stencil 2: contour loops</span><time datetime="2026-11-23">2026-11-23</time></h2>
+    <p>For the v2 board I printed Stencil Jig V4. Its top clamp has four X-corner fiducials of its own: each is a 6&nbsp;mm pocket with two 2&nbsp;mm square holes on the diagonal through a 0.25&nbsp;mm floor. The edges the camera reads are 0.25&nbsp;mm above the steel instead of 4&nbsp;mm. The laser finds them with the same edge fit it uses on my PCB fiducials, to ±4–10&nbsp;µm each in the close-up camera.</p>
+    <p>That still isn't enough on its own. Printed fiducials are less true than PCB copper (they fit one jig position to about 50&nbsp;µm), and the two cameras disagreed on the jig's depth by about 0.5&nbsp;mm. That leaves 0.1–0.2&nbsp;mm of sideways uncertainty, too much for 0.6&nbsp;mm pins, so the steel gets burned marks again, measured against the jig's fiducials.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Marks</th><td>Two black X-corners (1.5&nbsp;mm squares, 0.5&nbsp;mm gap) in opposite window corners, about 4&nbsp;s of burn</td></tr>
+        <tr><th>M1 · M2</th><td>Landed +225/+94 and +160/+34&nbsp;µm from where the camera chain aimed them, each located to ±6–12&nbsp;µm</td></tr>
+        <tr><th>Size</th><td>The squares measured 1.494 and 1.531&nbsp;mm, 1.5 drawn</td></tr>
+        <tr><th>Scale</th><td>Marks 55.07&nbsp;mm apart on the jig; the laser's known scale predicts 55.11 (0.08&nbsp;%, about 18&nbsp;µm at the board edge)</td></tr>
+        <tr><th>Head</th><td>Z&nbsp;9.576, approached from below; the steel about 0.15&nbsp;mm from best focus</td></tr>
+      </tbody>
+    </table>
+    <table class="spec">
+      <tbody>
+        <tr><th>Toolpath</th><td>Each aperture traced as 3 closed loops 20&nbsp;µm apart, the outer one 17&nbsp;µm (half a single-loop kerf) inside the edge. The loops are joined laser-on into one path per aperture and sent as a raster block. About 70&nbsp;µm of kerf</td></tr>
+        <tr><th>Settings</th><td>1000&nbsp;mm/s, 100&nbsp;%, 40&nbsp;kHz</td></tr>
+        <tr><th>Passes</th><td>300 per job. Each pass visits all 83 apertures once, nearest first: 1549&nbsp;mm of path per pass</td></tr>
+        <tr><th>Estimate</th><td>About 14&nbsp;min: 7.7&nbsp;min cutting, 1.3&nbsp;min laser-off travel, about 5&nbsp;min of per-move and switch-on overhead</td></tr>
+        <tr><th>Why 300</th><td>Scaled from the 390-pass breakthrough with a dose model, which gave 235–305. This was the first cut of this toolpath</td></tr>
+      </tbody>
+    </table>
+    <div class="figrow n1"><figure><video src="stencil-cut.mp4" poster="stencil-cut.jpg" width="800" height="600" autoplay muted loop playsinline preload="metadata" aria-label="Sped-up video of the laser cutting stencil apertures in stainless sheet held in the jig"></video><figcaption>Fig. 2 — Cutting the v2 stencil, 7&nbsp;minutes sped up</figcaption></figure></div>
+    <p>438&nbsp;s into the job, roughly 130–150 of the 300 passes, I realised there was nothing under the steel to stop the beam reaching the laser bed once it broke through. I paused and cancelled the job, lifted the jig and put a plate under it. By then the three driver thermal pads and a number of the small apertures were through, with their slugs gone.</p>
+    <p>The jig now sat about 0.9&nbsp;mm higher, so the head went from Z&nbsp;9.576 to 10.50, again from below, and the steel read the same depth as before to 0.04&nbsp;mm. To cut into the half-cut apertures, the new pass has to land within a few tens of microns of the old one. I burned two more marks in the other two window corners and measured all four. The two old marks give how the steel moved, and the two new ones give where the laser points now. The pattern had moved about 22&nbsp;mm and turned 0.18°. The two pairs agreed on scale to 0.09&nbsp;% (about 19&nbsp;µm at the board edge), so I fitted the move as a pure shift and rotation, with an expected overlap error of 20–30&nbsp;µm against the 70&nbsp;µm kerf.</p>
+    <p>One trap: the clamp looks the same turned 180°, and so do two marks in opposite corners, so the fit was free to label the corners either way round. The half-cut apertures aren't symmetric, though. Edge strength along the expected outlines was 26.9 one way and 73.8 the other (5.9 on plain steel), which showed the fit had picked the wrong labelling. Corrected, the same 300-pass job went back on at the new position, and I stopped it by eye once the last slugs had dropped.</p>
+    <div class="figrow n2 even"><figure><img src="reregister.jpg" alt="Laser camera view of the half-cut stencil with the re-registered aperture outlines drawn over the partly cut apertures" width="1000" height="1000" loading="lazy"><figcaption>Fig. 3 — After the move: the re-registered outlines over the half-cut apertures</figcaption></figure><figure><img src="reregister-drivers.jpg" alt="Close-up of red aperture outlines sitting on the half-cut driver pin and thermal pad apertures" width="1000" height="1000" loading="lazy"><figcaption>Fig. 4 — The same overlay on the driver pads</figcaption></figure></div>
+    <div class="figrow n1"><figure><img src="stencil-in-clamp.jpg" alt="The cut stainless stencil in the black printed top clamp, with four fiducial pockets and burned marks in the window corners" width="1400" height="1132" loading="lazy"><figcaption>Fig. 5 — The finished v2 stencil in the Jig V4 top clamp, with its fiducial pockets and the four burned marks</figcaption></figure></div>
+
+    <h2><span>Aperture size</span></h2>
+    <p>The apertures are the pads' F.Paste shapes from KiCad at 1:1. The boards carry no paste margin and the stencil tools add no reduction. The contour cut rounds the corners slightly.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>DRV8871 pins</th><td>0.60&nbsp;×&nbsp;1.55&nbsp;mm (24)</td></tr>
+        <tr><th>DRV8871 thermal pads</th><td>2.60&nbsp;×&nbsp;3.10&nbsp;mm (3)</td></tr>
+        <tr><th>TLV61046A (SOT-23-6)</th><td>0.60&nbsp;×&nbsp;1.33&nbsp;mm (6)</td></tr>
+        <tr><th>0805 R and C</th><td>1.03&nbsp;×&nbsp;1.40 and 1.00&nbsp;×&nbsp;1.45&nbsp;mm (20)</td></tr>
+        <tr><th>Inductor</th><td>1.50&nbsp;×&nbsp;3.60&nbsp;mm (2)</td></tr>
+        <tr><th>XIAO RP2040</th><td>1.40&nbsp;×&nbsp;2.80&nbsp;mm (14)</td></tr>
+        <tr><th>JST pins · tabs</th><td>1.30&nbsp;×&nbsp;4.50&nbsp;mm (10) · 1.80&nbsp;×&nbsp;3.90&nbsp;mm (4)</td></tr>
+        <tr><th>Total</th><td>83 apertures, 229.9&nbsp;mm² open</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span>Printing and results</span></h2>
+    <p>The board sits in the jig's pocket with the clamp over it. The V4 clamp looks the same turned 180°, so the board goes in the way the cut stencil reads. I print with a stiff 46–47&nbsp;mm blade at 45–60°, in one firm stroke along y that scrapes the stencil clean, then lift the clamp straight up.</p>
+    <table class="spec">
+      <tbody>
+        <tr><th>Stencil 1 · SN02</th><td>Hotplate reflow. The boost, pot supply, all three motor channels and both pot inputs passed on the bench</td></tr>
+        <tr><th>Stencil 2 · v2</th><td>Printed the same day it was cut. The XIAO's self check passed 33 of 33, and all three motor channels switch both ways at J1</td></tr>
+      </tbody>
+    </table>
+    <div class="figrow n1"><figure><img src="on-board.jpg" alt="The stencil clamp held over the board, with copper pads showing through every aperture" width="1400" height="1183" loading="lazy"><figcaption>Fig. 6 — The v2 stencil over its board in the jig, pads showing through the apertures</figcaption></figure></div>
+
+    <h2><span>Through-lit</span><time datetime="2026-11-23">2026-11-23</time></h2>
+    <p>After the cut I lit the stencil from behind, still in its clamp. Every aperture is open, the corners are rounded by the loop cut, and the slugs are all gone.</p>
+    <div class="figrow n1"><figure><img src="backlit.jpg" alt="The stencil in its clamp lit from behind, every aperture glowing white against the dark steel" width="1400" height="1120" loading="lazy"><figcaption>Fig. 7 — The v2 stencil lit from behind</figcaption></figure></div>
+    <div class="figrow n1"><figure><img src="backlit-detail.jpg" alt="Close-up of the lit apertures: rows of thin driver pin openings around three larger thermal pad openings" width="1400" height="700" loading="lazy"><figcaption>Fig. 8 — The densest area at full resolution: the three drivers' 0.6&nbsp;mm pins and 2.6&nbsp;×&nbsp;3.1&nbsp;mm thermal pads</figcaption></figure></div>
+  </article>
+
+  <footer class="titleblock">
+    <div class="tb-cell tb-wide"><span>Title</span>Laser-cut paste stencils</div>
+    <div class="tb-cell"><span>Drawn</span>C. Brown</div>
+    <div class="tb-cell"><span>Back</span><a href="/">cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Contact</span><a href="mailto:cooper@cooperbrown.org">cooper@cooperbrown.org</a></div>
+    <div class="tb-cell"><span>Rev</span>2026-11</div>
+    <div class="tb-cell"><span>Section</span><a href="/notes/">Notes</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

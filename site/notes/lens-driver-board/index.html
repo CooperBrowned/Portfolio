@@ -37,7 +37,7 @@
     <p class="context"><span>Note</span><time datetime="2026-11-23">2026-11-23</time><span>Part of <a href="/projects/open-rocket-tracker/">Open Rocket Tracker</a></span><span>Part of <a href="/projects/laser-pcbs/">Laser-isolated PCBs</a></span></p>
 <!-- /build:note-context -->
 
-    <p class="lede">The Computar H10Z0812MP zoom lens on my <a href="/projects/open-rocket-tracker/">rocket tracker</a> has three 8&nbsp;V DC motors (zoom, focus, iris) and preset pots on zoom and focus. This board runs all of it from one USB-C cable: a XIAO RP2040, a 5&nbsp;→&nbsp;8&nbsp;V boost and three DRV8871 H-bridges. I made it twice, both times laser-isolated in-house on my UV laser. Here's the circuit, the pinouts, what changed between the two layouts and how each board tested.</p>
+    <p class="lede">The Computar H10Z0812MP zoom lens on my <a href="/projects/open-rocket-tracker/">rocket tracker</a> has three 8&nbsp;V DC motors (zoom, focus, iris) and preset pots on zoom and focus. This board runs all of it from one USB-C cable: a XIAO RP2040, a 5&nbsp;→&nbsp;8&nbsp;V boost and three DRV8871 H-bridges. I've assembled three, one v1 and two v2, all laser-isolated in-house on my UV laser. One of each survived. Here's the circuit, the pinouts, what changed between the two layouts and how each board tested.</p>
     <div class="figrow n1"><figure><img src="board.jpg" alt="The finished v2 lens driver board: XIAO RP2040 on the left, three DRV8871 drivers and the 6-pin JST XH motor connector on the right, 4-pin pot connector at the bottom" width="1400" height="1377"><figcaption>Fig. 1 — The v2 board. XIAO on the left, the three DRV8871s next to J1 (motors), J2 (pots) at the bottom, boost and inductor top right</figcaption></figure></div>
 
     <h2><span>What the lens wants</span></h2>
@@ -63,7 +63,7 @@
         <tr><th>U3–U5</th><td>TI DRV8871DDAR H-bridge, HSOP-8 PowerPAD: zoom, focus, iris</td></tr>
         <tr><th>R1 / R2</th><td>180&nbsp;kΩ / 20&nbsp;kΩ 1&nbsp;%, boost feedback divider</td></tr>
         <tr><th>R3–R5</th><td>180&nbsp;kΩ 1&nbsp;%, ILIM, ≈&nbsp;0.36&nbsp;A per driver</td></tr>
-        <tr><th>C1–C5</th><td>Designed 2.2&nbsp;µF 25&nbsp;V X7R 0805. My 0805 sample book has no 2.2&nbsp;µF, so both boards have 1&nbsp;µF 50&nbsp;V</td></tr>
+        <tr><th>C1–C5</th><td>Designed 2.2&nbsp;µF 25&nbsp;V X7R 0805. My 0805 sample book has no 2.2&nbsp;µF, so every board has 1&nbsp;µF 50&nbsp;V</td></tr>
         <tr><th>J1</th><td>JST XH 6-pin SMT side-entry (S6B-XH-SM4-TB), motors</td></tr>
         <tr><th>J2</th><td>JST XH 4-pin SMT side-entry (S4B-XH-SM4-TB), preset pots</td></tr>
         <tr><th>Pot supply</th><td>The pots are powered from GPIO D3 (POT_VCC), not from 3V3, so firmware has to drive it high. Wipers go to A1 (zoom) and A2 (focus)</td></tr>
@@ -72,7 +72,7 @@
     <p>The DRV8871 takes two inputs per motor: IN1/IN2 = 1/0 forward, 0/1 reverse, 1/1 brake, 0/0 coast and sleep. Its inputs have internal pull-downs, so the motors stay off until firmware runs. The exposed pad sits on GND copper, and at lens-motor currents soldering it is optional.</p>
 
     <h2><span>Pinouts and crimping</span></h2>
-    <p>Both boards use the same J1/J2 pin order, checked pin by pin between the two board files, so one set of cables fits either. IN1 high and IN2 low makes the A wire positive. Crimp to these tables:</p>
+    <p>Both layouts use the same J1/J2 pin order, checked pin by pin between the two board files, so one set of cables fits either. IN1 high and IN2 low makes the A wire positive. Crimp to these tables:</p>
     <table class="spec">
       <tbody>
         <tr><th>J1-1</th><td>ZOOM_B · red (zoom −)</td></tr>
@@ -88,7 +88,7 @@
       </tbody>
     </table>
     <p>The easiest way to crimp: push the empty housing onto the header, then put each crimped wire into the hole in front of its pin. The cable side is XHP-6 and XHP-4 housings with SXH-001T-P0.6 crimps, or a pre-crimped XH lead kit, which is what I used.</p>
-    <p>The analog side and the pot supply are the same on both boards. The motor inputs moved in v2, so the firmware needs a pin table per board:</p>
+    <p>The analog side and the pot supply are the same on both layouts. The motor inputs moved in v2, so the firmware needs a pin table per board:</p>
     <table class="spec">
       <tbody>
         <tr><th>ZOOM IN1/IN2</th><td>v2: D4 / D6 (GP6 / GP0) · SN02: D8 / D7 (GP2 / GP1)</td></tr>
@@ -128,7 +128,7 @@
         <tr><th>Paste</th><td>Sn63/Pb37 T4 no-clean, melts at 183&nbsp;°C</td></tr>
         <tr><th>Profile</th><td>Soak 150–165&nbsp;°C for 60–90&nbsp;s, peak 210–225&nbsp;°C at the board, 30–60&nbsp;s above 183&nbsp;°C</td></tr>
         <tr><th>Hotplate</th><td>350&nbsp;W 100&nbsp;×&nbsp;100&nbsp;mm constant-temperature plate: set 150&nbsp;°C, soak 60–90&nbsp;s once it reads 150, then set 235&nbsp;°C. Judge by the paste going from dull grey to shiny, and give it 15–30&nbsp;s after the last joint (the driver thermal pads) goes shiny. Cool without bumping or blowing on it</td></tr>
-        <tr><th>Order</th><td>Low, fiddly parts first: drivers, boost, L1, resistors, caps, then J1 (its courtyard overlaps the XIAO's on SN02) and J2. Everything except the XIAO goes on the hotplate. The XIAO is hand-soldered last with flux; its pads just get tinned by the paste in reflow</td></tr>
+        <tr><th>Order</th><td>Low, fiddly parts first: drivers, boost, L1, resistors, caps, then J1 (its courtyard overlaps the XIAO's on SN02) and J2. On SN02 everything except the XIAO went on the hotplate, and the XIAO was hand-soldered last with flux. On v2 the XIAO goes on the hotplate with the rest</td></tr>
         <tr><th>Inspection</th><td>Microscope for bridges on the 1.27&nbsp;mm DRV8871 pins and the SOT-23-6</td></tr>
       </tbody>
     </table>
@@ -146,7 +146,7 @@
       </tbody>
     </table>
     <p>The motor inputs and outputs aren't in that list on purpose: at plug-in the drivers' inputs sit low, so their outputs stay off. On the first plug-in the idle current should be well under 100&nbsp;mA, nothing should get warm in the first 5–10&nbsp;s, and VM across C2 should read 7.9–8.0&nbsp;V. About 5&nbsp;V means the boost isn't running. Over 9&nbsp;V, unplug.</p>
-    <p>SN02's first plug-in was fine: nothing got hot and the XIAO came up on USB. Then I resoldered a XIAO pin that hadn't connected well, and that shorted the XIAO's 3V3 to GND. Wicking the unused 3V3 castellation off its board pad didn't clear it, so the fault was on the module side. I fixed it and the board lit up again.</p>
+    <p>SN02 had a 3.3&nbsp;V short to GND. Solder had bridged two traces under the XIAO's pads, because the isolation under the module just isn't good. Reworking the XIAO cleared it and the board came up on USB, but it was a bodge fix and something else could have been wrong too, so I made another board.</p>
     <p>I flashed MicroPython v1.29.0. The 1200-baud reset drops the XIAO into its bootloader, so no BOOT button needed. With the lens unplugged, the pins were switched from the PC over the REPL while I measured:</p>
     <table class="spec">
       <tbody>
@@ -158,9 +158,9 @@
     <p>With nothing connected, the pot inputs float down to about 0.1&nbsp;V, so that test only means something with the internal pull-ups on. They're a test setting. With the pots connected they stay off.</p>
 
     <h2><span>v2: build and bench test</span><time datetime="2026-11-23">2026-11-23</time></h2>
-    <p>The v2 board was burned, stencilled, assembled, flashed and tested in one day. The front isolation has 0.5&nbsp;mm channels to match the pour clearance, the back 0.30&nbsp;mm (wider on the back adds no bridging margin, since nothing is soldered there). Each burn was aligned from the blank's fiducials plus two marks burned on its laser targets, about 26&nbsp;min of laser time in all against 13.4 for SN02. The <a href="/projects/laser-pcbs/">laser PCB page</a> has the process. I didn't mark reference designators on this one: the auto-placer put the U3/U4/U5 labels beside the wrong drivers.</p>
-    <p>Paste, hotplate profile and inspection were the same as SN02.</p>
-    <div class="figrow n2 even"><figure><video src="reflow.mp4" poster="reflow.jpg" width="960" height="640" autoplay muted loop playsinline preload="metadata" aria-label="The v2 lens driver board reflowing on the hotplate at about 215 °C"></video><figcaption>Fig. 4 — v2 on the hotplate at the peak</figcaption></figure><figure><img src="mask-flakes.jpg" alt="The reflowed v2 board on the hotplate next to flakes of green solder mask" width="1400" height="934" loading="lazy"><figcaption>Fig. 5 — After reflow. The green flakes are my UV-cured solder mask</figcaption></figure></div>
+    <p>I burned two v2 boards on the same day, back to back. The first one I covered in UV-cured resin solder mask, so solder couldn't bridge the traces. The resin on the back stuck to the hotplate, and when I pulled the board off, the parts went flying. The second had no mask, and it was burned, stencilled, assembled, flashed and tested that afternoon. The front isolation has 0.5&nbsp;mm channels to match the pour clearance, the back 0.30&nbsp;mm (wider on the back adds no bridging margin, since nothing is soldered there). Each burn was aligned from the blank's fiducials plus two marks burned on its laser targets, about 26&nbsp;min of laser time in all against 13.4 for SN02. The <a href="/projects/laser-pcbs/">laser PCB page</a> has the process. I didn't mark reference designators on this one: the auto-placer put the U3/U4/U5 labels beside the wrong drivers.</p>
+    <p>Paste, hotplate profile and inspection were the same as SN02, except the XIAO went on the hotplate with everything else. It came through fine.</p>
+    <div class="figrow n2 even"><figure><video src="reflow.mp4" poster="reflow.jpg" width="960" height="640" autoplay muted loop playsinline preload="metadata" aria-label="The v2 lens driver board reflowing on the hotplate at about 215 °C"></video><figcaption>Fig. 4 — v2 on the hotplate at the peak</figcaption></figure><figure><img src="mask-flakes.jpg" alt="The reflowed v2 board on the hotplate next to flakes of green solder mask" width="1400" height="934" loading="lazy"><figcaption>Fig. 5 — After reflow. The green flakes on the plate are the first v2 board's solder mask</figcaption></figure></div>
     <p>It came up on USB with the factory firmware, and I flashed the same MicroPython v1.29.0 file as SN02. Then a self check that runs on the XIAO and tests everything the XIAO can see by itself, with the lens unplugged:</p>
     <table class="spec">
       <tbody>
@@ -184,9 +184,8 @@
     <div class="figrow n2 even"><figure><video src="closeup.mp4" poster="closeup.jpg" width="960" height="640" autoplay muted loop playsinline preload="metadata" aria-label="Close-up of the three reflowed DRV8871 drivers, the boost converter and the inductor"></video><figcaption>Fig. 6 — The three DRV8871s, the TLV61046A and L1 after reflow</figcaption></figure><figure><video src="powered.mp4" poster="powered.jpg" width="960" height="640" autoplay muted loop playsinline preload="metadata" aria-label="The v2 board on USB with leads plugged into both JST connectors and the XIAO LED lit"></video><figcaption>Fig. 7 — On USB, leads in J1 and J2</figcaption></figure></div>
 
     <h2><span>Lessons</span></h2>
-    <p><strong>Don't rework a castellated module by hand if you can avoid it.</strong> Touching up one XIAO pin is what shorted SN02's 3.3&nbsp;V rail, and the damage was in the module, not the board. Solder the module last and carefully, or put it on headers.</p>
-    <p><strong>Keep GND away from the module's pads.</strong> SN02's GND grid vias were as close as 0.27&nbsp;mm to signal pads, the XIAO's 3V3 pad among them, which made them a suspect for that short. v2 leaves those vias floating and pulls the pour back to 0.5&nbsp;mm.</p>
-    <p><strong>Skip the UV-cured solder mask.</strong> On v2 I put down my own UV-cured mask after the copper burns and laser-opened the pads through it. It didn't survive the hotplate and came off in flakes (Fig.&nbsp;5). I've stopped using solder mask on my boards since, and they work fine without it.</p>
+    <p><strong>Keep copper out from under the module.</strong> SN02's 3.3&nbsp;V short was solder bridging two traces under the XIAO, where the isolation just isn't good. v2 has no front copper under the XIAO, leaves the grid vias near other-net pads floating and pulls the pour back to 0.5&nbsp;mm.</p>
+    <p><strong>Skip the UV-cured solder mask.</strong> On the first v2 board I put down my own UV-cured mask after the copper burns and laser-opened the pads through it. The resin on the back stuck to the hotplate and the board was lost (Fig.&nbsp;5). I've stopped using solder mask on my boards since, and they work fine without it.</p>
     <p><strong>A self check isn't the whole test.</strong> A self check on the XIAO is quick and catches opens and bridges on every pin it touches, but the boost, the driver outputs and the connector joints still need a meter.</p>
   </article>
 

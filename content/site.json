@@ -153,6 +153,16 @@
       "description": "Aligning UV laser PCB isolation cuts to copper fiducials with the laser's own camera: burned X-corner marks, affine correction, focus and head-tilt data."
     },
     {
+      "slug": "laser-cut-solder-paste-stencils",
+      "title": "Cutting solder paste stencils from 0.1&nbsp;mm stainless on a UV laser",
+      "date": "2026-11-18",
+      "related": [
+        "laser-pcbs"
+      ],
+      "summary": "Paste stencils cut from <strong>0.1&nbsp;mm 304 stainless</strong> on the same UV laser as the boards, aligned with marks burned on the steel and checked through-lit.",
+      "description": "Cutting 0.1 mm 304 stainless solder paste stencils on a UV galvo laser: pass tests, ring raster vs contour loops, camera alignment with burned marks."
+    },
+    {
       "slug": "laser-pcb-kelvin-trace-testing",
       "title": "Measuring laser-cut PCB traces with 4-wire Kelvin coupons",
       "date": "2026-11-18",
