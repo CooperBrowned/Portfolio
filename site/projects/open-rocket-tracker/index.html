@@ -11,10 +11,10 @@
   <meta property="og:title" content="Open Rocket Tracker · Cooper Brown">
   <meta property="og:description" content="An open-source optical and thermal rocket tracker: a two-axis harmonic-drive gimbal with a 4K zoom camera and FLIR Boson, auto-pointing at aircraft over ADS-B.">
   <meta property="og:url" content="https://cooperbrown.org/projects/open-rocket-tracker/">
-  <meta property="og:image" content="https://cooperbrown.org/projects/open-rocket-tracker/day.jpg">
+  <meta property="og:image" content="https://cooperbrown.org/projects/open-rocket-tracker/airliner-day.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script src="/zoom.js" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Open Rocket Tracker", "description": "An open-source optical and thermal rocket tracker: a two-axis harmonic-drive gimbal with a 4K zoom camera and FLIR Boson, auto-pointing at aircraft over ADS-B.", "image": "https://cooperbrown.org/projects/open-rocket-tracker/day.jpg", "url": "https://cooperbrown.org/projects/open-rocket-tracker/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Open Rocket Tracker", "description": "An open-source optical and thermal rocket tracker: a two-axis harmonic-drive gimbal with a 4K zoom camera and FLIR Boson, auto-pointing at aircraft over ADS-B.", "image": "https://cooperbrown.org/projects/open-rocket-tracker/airliner-day.jpg", "url": "https://cooperbrown.org/projects/open-rocket-tracker/", "author": {"@type": "Person", "name": "Cooper Brown", "url": "https://cooperbrown.org/"}}</script>
 <!-- /build:head -->
   <link rel="icon" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
     <h1>Open Rocket Tracker</h1>
 
     <p class="lede">An open-source optical and thermal tracker for rockets: a two-axis gimbal on harmonic drives carrying a 4K camera behind a 10× zoom lens and a FLIR thermal core. Airliners make a great test target, since they broadcast their position over ADS-B and there's almost always one overhead.</p>
-    <div class="figrow n1"><figure><div class="vframe"><video src="day.mp4" poster="day.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="Live feed of an airliner held in frame by the tracker"></video></div><figcaption>Fig. 1 — An airliner held in frame on the live feed</figcaption></figure></div>
+    <div class="figrow n1"><figure><div class="vframe"><video src="airliner-day.mp4" poster="airliner-day.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="Live feed of an airliner held in frame by the tracker"></video></div><figcaption>Fig. 1 — An airliner held in frame on the live feed</figcaption></figure></div>
 
     <h2><span>The gimbal</span><time datetime="2026-08-01">2026-08-01</time></h2>
     <table class="spec">
@@ -58,7 +58,7 @@
     <h2><span>Tracking airliners</span><time datetime="2026-08-06">2026-08-06</time></h2>
     <p>The first version, the orange one, sat on a patio table and held airliners in frame as they passed behind a palm tree and the neighbor's roof, in daylight and after dark. At night the visible camera sees little more than the nav lights.</p>
     <div class="figrow n1"><figure><img src="v1.jpg" alt="The first, orange version of the tracker on a patio table" width="780" height="585" loading="lazy"><figcaption>Fig. 2 — The first version</figcaption></figure></div>
-    <div class="figrow n1"><figure><div class="vframe"><video src="night.mp4" poster="night.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="An airliner's nav lights held in frame at night"></video></div><figcaption>Fig. 3 — A night pass</figcaption></figure></div>
+    <div class="figrow n1"><figure><div class="vframe"><video src="airliner-night.mp4" poster="airliner-night.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="An airliner's nav lights held in frame at night"></video></div><figcaption>Fig. 3 — A night pass</figcaption></figure></div>
 
     <h2><span>Thermal</span><time datetime="2026-07-12">2026-07-12</time></h2>
     <p>The Boson's SDK documents a command for switching the USB stream to raw 16-bit, but this unit's firmware rejects the whole module it lives in. It turns out the camera already offers a native <code>Y16</code> 320&nbsp;×&nbsp;256 format over UVC. Opening that through DirectShow with RGB conversion off gives raw, pre-AGC frames at 60&nbsp;Hz with no serial commands at all. I record them to uncompressed 16-bit BigTIFF, since OpenCV won't put 16-bit gray in an AVI and BigTIFF has no 4&nbsp;GB cap.</p>
