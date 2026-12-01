@@ -52,6 +52,8 @@ def main():
     pts = np.array([[0, 0], [22, 16], [40, 35], [127, 127], [224, 230], [240, 246], [255, 255]], float) / 255
     xs = np.linspace(0, 1, 4096); lut = torch.tensor(np.interp(xs, pts[:, 0], pts[:, 1]), dtype=torch.float32, device=dev)
 
+    mlut = torch.tensor(np.load(cfg['match_lut']), dtype=torch.float32, device=dev) if cfg.get('match_lut') else None
+
     def grade(lin):
         x = lin * (2 ** cfg.get('exposure', 0.0))
         # highlights -100: compress everything above 0.5 linear into a soft shoulder (keeps sky and flame detail)
@@ -66,7 +68,11 @@ def main():
         y = lut[(y * 4095).long().clamp(0, 4095)]
         # Adobe's camera profiles carry more colour than a plain sRGB matrix: a little saturation
         Y = 0.2126 * y[0] + 0.7152 * y[1] + 0.0722 * y[2]
-        return (Y + cfg.get('saturation', 1.12) * (y - Y)).clamp(0, 1)
+        y = (Y + cfg.get('saturation', 1.12) * (y - Y)).clamp(0, 1)
+        if mlut is not None:   # per-channel tone match to a reference edit (built by matching quantiles on one frame)
+            f = y * 255; i0 = f.floor().long().clamp(0, 254); fr = f - i0
+            y = torch.stack([mlut[c][i0[c]] * (1 - fr[c]) + mlut[c][i0[c] + 1] * fr[c] for c in range(3)])
+        return y
 
     def gauss(x, sigma):
         r = int(3 * sigma + 0.5); k = torch.exp(-0.5 * (torch.arange(-r, r + 1, device=dev, dtype=torch.float32) / sigma) ** 2); k /= k.sum()

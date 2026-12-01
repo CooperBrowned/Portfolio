@@ -61,7 +61,7 @@
       "year": "2026",
       "sort": "2026-03",
       "featured": 2,
-      "media": {"video": "/media/l3-liftoff.mp4", "poster": "/media/l3-liftoff.jpg", "alt": "Blue Angel lifting off the rail on its L3 certification flight, from a 30 fps raw burst"},
+      "media": {"video": "/media/blue-angel-liftoff.mp4", "poster": "/media/blue-angel-liftoff.jpg", "alt": "Blue Angel lifting off the rail on its L3 certification flight, from a 30 fps raw burst"},
       "summary": "Tripoli Level&nbsp;3 certification rocket. 6-inch Darkstar with a CNC aluminum thrust plate and bulkheads, flown on an Aerotech M1780.",
       "links": [{"href": "/docs/blue-angel-l3-report.pdf", "label": "L3 report (PDF) →"}]
     },

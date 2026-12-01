@@ -54,20 +54,21 @@
   "out": "C:/Users/coope/AppData/Local/Temp/claude/87ebb26090c20a4a/c8a647a2-4904-4211-823c-afcda5a509af/scratchpad/l3burst/liftoff.mp4",
   "fps": 15,
   "crop": [
-   358,
-   0,
-   5344,
-   4008
+   536,
+   132,
+   4976,
+   3732
   ],
   "size": [
    800,
    600
   ],
-  "poster": 30
+  "poster": 28
  },
  "exposure": 0.15,
  "highlights": -100,
  "shadows": 9,
  "tnr": 0,
- "chroma_nr": 0
+ "chroma_nr": 0,
+ "match_lut": "C:/Users/coope/Desktop/cooperbrown.org/tools/grade/l3_match_lut.npy"
 }
