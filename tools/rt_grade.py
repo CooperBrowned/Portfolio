@@ -55,7 +55,9 @@ def stream(vf, fmt, bpp, size):
     smeared, while the CPU decode is clean), and not even the same way every run. "decode": "nvdec" is faster."""
     hw = (['-hwaccel', 'cuda', '-hwaccel_output_format', 'cuda'] if DECODE == 'nvdec'
           else ['-init_hw_device', 'cuda=cu', '-filter_hw_device', 'cu'])
-    if DECODE != 'nvdec': vf = 'hwupload,' + vf
+    if vf.startswith('cpu:'):             # whole chain on the CPU (proper area downscale), no upload
+        hw, vf = [], vf[4:]
+    elif DECODE != 'nvdec': vf = 'hwupload,' + vf
     cmd = [FF, '-v', 'error'] + hw + ['-ss', str(t0), '-to', str(t1),
            '-i', cfg['src'], '-an', '-vf', vf, '-f', 'rawvideo', '-pix_fmt', fmt, '-']
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=size * bpp * 4)
@@ -260,8 +262,48 @@ def chroma_nr(img, sigma):
     return from_ycc(Y, gblur(C, sigma))
 
 
+def noise_sigma(Y):
+    """Spatial noise estimate (Immerkaer 1996): MAD-free, from a Laplacian-difference kernel; robust to texture."""
+    k = torch.tensor([[1., -2., 1.], [-2., 4., -2.], [1., -2., 1.]], device=dev).view(1, 1, 3, 3)
+    r = F.conv2d(Y[None, None], k)[0, 0]
+    return float(np.sqrt(np.pi / 2) / 6 * r.abs().mean())
+
+
+def nlm(img, Y, sigma, r=4, p=2, k=0.45):
+    """Non-local means on the GPU. Every pixel becomes a weighted mean of pixels within +-r whose (2p+1)^2 luma
+    patches look like its own: w = exp(-max(d - 2 sigma^2, 0) / (k sigma)^2), d = mean squared patch difference.
+    Similar weave cells average together, so the noise drops while the weave edges stay."""
+    if sigma <= 0: return img
+    Hh, Ww = Y.shape
+    Yp = F.pad(Y[None, None], (r, r, r, r), mode='reflect')[0, 0]
+    Ip = F.pad(img[None], (r, r, r, r), mode='reflect')[0]
+    num = torch.zeros_like(img); den = torch.zeros_like(Y)
+    h2 = (k * sigma) ** 2; s2 = 2 * sigma ** 2
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            Ys = Yp[r + dy:r + dy + Hh, r + dx:r + dx + Ww]
+            d = F.avg_pool2d(((Y - Ys) ** 2)[None, None], 2 * p + 1, 1, p, count_include_pad=False)[0, 0]
+            w = torch.exp(-torch.clamp(d - s2, min=0) / h2)
+            num += w * Ip[:, r + dy:r + dy + Hh, r + dx:r + dx + Ww]; den += w
+    return num / den
+
+
+def remove_cast(img, sigma, strength):
+    """The carbon is neutral everywhere, so any broad colour across the frame is light, not material: subtract
+    the low-frequency part of the chroma. Small coloured things (the laser glow, sparks) keep their colour."""
+    if strength <= 0: return img
+    Yc, C = to_ycc(img)
+    return from_ycc(Yc, C - strength * gblur(C, sigma))
+
+
 def frames10():
-    vf = f'scale_cuda={SX}:{SY}:format=p010le,hwdownload,format=p010le,crop={W}:{H}:{CX}:{CY},format=yuv444p16le'
+    # Area downscale on the CPU: every sensor pixel inside an output pixel is averaged (about 20 at 4.4x), which
+    # takes the noise down ~4x before any denoising. scale_cuda's default is bilinear: it reads only the nearest
+    # 2x2 pixels, so the noise survives and the fine weave aliases into frame-to-frame sparkle.
+    if cfg.get('downscale', 'area') == 'area':
+        vf = f'cpu:scale={SX}:{SY}:flags=area:in_range=pc:out_range=pc,crop={W}:{H}:{CX}:{CY},format=yuv444p16le'
+    else:
+        vf = f'scale_cuda={SX}:{SY}:format=p010le,hwdownload,format=p010le,crop={W}:{H}:{CX}:{CY},format=yuv444p16le'
     for b in stream(vf, 'yuv444p16le', 6, W * H):
         yield torch.from_numpy(np.frombuffer(b, np.uint16).astype(np.float32)).to(dev).reshape(3, H, W) / 64.0
 
@@ -355,6 +397,12 @@ def main():
             img = num / den
         else:
             img = cur[1]
+        if cfg.get('nlm', 0):
+            Yn = to_ycc(img)[0]
+            if st.get('sn') is None:
+                st['sn'] = noise_sigma(Yn); print(f'residual luma noise after temporal: {st["sn"] * 255:.2f}/255')
+            img = nlm(img, Yn, st['sn'] * cfg['nlm'])
+        img = remove_cast(img, cfg.get('cast_sigma', 60), cfg.get('cast_strength', 0))
         img = F.interpolate(img[None], size=(OH, OW), mode='bilinear', antialias=True, align_corners=False)[0]
         arr = (img * 255 + 0.5).clamp(0, 255).byte().permute(1, 2, 0).contiguous().cpu().numpy()
         enc.stdin.write(arr.tobytes())

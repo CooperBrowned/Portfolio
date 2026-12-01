@@ -31,13 +31,17 @@
  "cq": 26,
  "calib": "tools/grade/calib_window.json",
  "ref_frame": 336,
- "chroma_sigma": 2.5,
+ "chroma_sigma": 3.0,
  "trim": [
   8,
   27
  ],
- "tnr_r": 3,
+ "tnr_r": 6,
  "tnr_s": 2.5,
  "track_model": "affine",
- "decode": "cpu"
+ "decode": "cpu",
+ "nlm": 3.0,
+ "cast_sigma": 60,
+ "cast_strength": 1.0,
+ "downscale": "area"
 }
