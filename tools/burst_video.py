@@ -25,7 +25,10 @@ def develop(path):
     import rawpy
     with rawpy.imread(path) as r:
         # linear 16-bit, camera WB, no auto brightening; ~144 MB per frame
-        return r.postprocess(use_camera_wb=True, no_auto_bright=True, gamma=(1, 1), output_bps=16, user_flip=0)
+        # adjust_maximum_thr=0: use the sensor's fixed white level. LibRaw's default re-derives it from each
+        # frame's brightest pixels, so a frame with a glint or flame gets scaled differently -> brightness jumps.
+        return r.postprocess(use_camera_wb=True, no_auto_bright=True, gamma=(1, 1), output_bps=16, user_flip=0,
+                             adjust_maximum_thr=0.0)
 
 
 def free_gb():
