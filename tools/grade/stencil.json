@@ -1,0 +1,56 @@
+{
+ "src": "H:/DCIM/118_PANA/P1188132.MOV",
+ "out": "C:/Users/coope/AppData/Local/Temp/claude/87ebb26090c20a4a/c8a647a2-4904-4211-823c-afcda5a509af/scratchpad/front2/stencil-cut.mp4",
+ "start": 10,
+ "end": 440,
+ "frames": 270,
+ "fit_time": 435,
+ "crop": [
+  1316,
+  863,
+  3200,
+  2400
+ ],
+ "work": [
+  1120,
+  840
+ ],
+ "size": [
+  800,
+  600
+ ],
+ "neutral": [
+  [
+   620,
+   320,
+   720,
+   380
+  ],
+  [
+   950,
+   700,
+   1100,
+   820
+  ],
+  [
+   880,
+   20,
+   1080,
+   90
+  ]
+ ],
+ "exposure": 1.1,
+ "stabilize": true,
+ "jobs": 6,
+ "calib": "tools/grade/calib_window.json",
+ "anchors": {
+  "steel": [
+   [
+    620,
+    320,
+    720,
+    380
+   ]
+  ]
+ }
+}

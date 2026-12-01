@@ -18,6 +18,9 @@ CUT=[
  " It is current awaiting flight trials.",
  ", so far in flight tests we have been unable to demonstrate control. I am currently switching the system to a brushless motor system to improve response time and create better control.",
 ]
+# Captions for figures that had none in the old site
+CAPTIONS = {('notes/carbon-over-printed-cores', 1): 'Vacuum bagging a layup', ('notes/carbon-over-printed-cores', 4): 'A flat carbon fiber test panel', ('notes/carbon-over-printed-cores', 7): 'Printed cores wrapped in carbon', ('projects/flying-wing', 3): 'The wing in Fusion 360', ('projects/guided-payload', 1): 'Concept of operations', ('projects/otv', 1): 'CAD model with every part labelled', ('projects/truss', 1): 'Early design drawing', ('projects/truss', 2): 'Members laid out before glue-up', ('projects/truss', 3): 'Clamped for glue-up', ('projects/truss', 4): 'Load against displacement from the test', ('projects/truss', 5): 'Final design. The boxed gusset plate is where it failed', ('projects/truss', 6): 'The split gusset plate'}
+
 def cut(p):
     for c in CUT:
         p=p.replace(c, '.' if c.startswith(',') else '')
@@ -99,6 +102,7 @@ for n,(old,section,slug0,title) in enumerate(MAP,1):
             figs=[]
             for _,src,cap in row:
                 k+=1; fig+=1; name,(w,h)=img_out(src,slug,k)
+                cap = cap or CAPTIONS.get((slug.strip('/'), fig), '')
                 c=f'<figcaption>Fig. {fig}{" — "+html.escape(cap) if cap else ""}</figcaption>'
                 figs.append(f'<figure><img src="{name}" alt="{html.escape(cap)}" width="{w}" height="{h}" loading="lazy">{c}</figure>')
             body.append(f'    <div class="figrow n{len(figs)}">'+''.join(figs)+'</div>')

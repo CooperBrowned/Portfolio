@@ -1,0 +1,75 @@
+{
+ "src": "H:/DCIM/118_PANA/P1188112.MOV",
+ "out": "C:/Users/coope/AppData/Local/Temp/claude/87ebb26090c20a4a/c8a647a2-4904-4211-823c-afcda5a509af/scratchpad/front2/laser-back.mp4",
+ "start": 20,
+ "end": 720,
+ "frames": 280,
+ "fit_time": 715,
+ "crop": [
+  1856,
+  1065,
+  2240,
+  1680
+ ],
+ "work": [
+  1120,
+  840
+ ],
+ "size": [
+  800,
+  600
+ ],
+ "neutral": [
+  [
+   50,
+   700,
+   250,
+   800
+  ],
+  [
+   900,
+   650,
+   1080,
+   780
+  ],
+  [
+   850,
+   20,
+   1050,
+   120
+  ]
+ ],
+ "exposure": 1.1,
+ "stabilize": true,
+ "jobs": 6,
+ "calib": "tools/grade/calib_window.json",
+ "anchors": {
+  "bed": [
+   [
+    50,
+    700,
+    250,
+    800
+   ],
+   [
+    900,
+    650,
+    1080,
+    780
+   ],
+   [
+    850,
+    20,
+    1050,
+    120
+   ]
+  ]
+ },
+ "mask_band_work": [
+  264,
+  426,
+  326,
+  554,
+  14
+ ]
+}
