@@ -260,3 +260,12 @@ h2, p, figure { margin: 0; }
   .notes-list li { grid-template-columns: 1fr; gap: 2px; }
   .spec th { width: 110px; }
 }
+
+/* Click-to-enlarge figures (zoom.js) */
+.figrow img.zoomable { cursor: zoom-in; }
+dialog.zoom { max-width: none; max-height: none; width: 100vw; height: 100vh; margin: 0; padding: 24px;
+  border: 0; background: rgba(17, 17, 17, 0.92); cursor: zoom-out; }
+dialog.zoom[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+dialog.zoom::backdrop { background: transparent; }
+dialog.zoom img { max-width: 100%; max-height: calc(100vh - 96px); width: auto; height: auto; object-fit: contain; }
+dialog.zoom p { margin: 0; max-width: 900px; font: 400 12px/1.4 var(--mono); color: #d8d7d2; text-align: center; }

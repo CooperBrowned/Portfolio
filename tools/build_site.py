@@ -96,6 +96,7 @@ def head(title, desc, url_path, image, kind, date=None):
         f'<meta property="og:url" content="{url}">',
         f'<meta property="og:image" content="{image}">',
         '<meta name="twitter:card" content="summary_large_image">',
+        '<script src="/zoom.js" defer></script>',
     ]
     if kind == 'article':
         ld = {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': title.split(' · ')[0], 'description': desc,
