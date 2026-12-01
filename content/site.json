@@ -21,7 +21,7 @@
       "featured": 4,
       "page": true,
       "description": "An open-source optical and thermal rocket tracker: a two-axis harmonic-drive gimbal with a 4K zoom camera and FLIR Boson, auto-pointing at aircraft over ADS-B.",
-      "media": {"img": "/img/p/rocket-tracker.jpg", "alt": "Thermal image of an airliner from the tracker"},
+      "media": {"video": "/projects/open-rocket-tracker/thermal.mp4", "poster": "/projects/open-rocket-tracker/thermal.jpg", "alt": "Raw thermal footage of an airliner passing overhead, held in frame by the tracker"},
       "summary": "Open-source optical and thermal tracking gimbal. Harmonic drives, 4K and FLIR Boson cameras, ADS-B auto-pointing."
     },
     {
