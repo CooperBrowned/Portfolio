@@ -1,0 +1,73 @@
+{
+ "files": [
+  "H:/DCIM/117_PANA/P1177507.RW2",
+  "H:/DCIM/117_PANA/P1177508.RW2",
+  "H:/DCIM/117_PANA/P1177509.RW2",
+  "H:/DCIM/117_PANA/P1177510.RW2",
+  "H:/DCIM/117_PANA/P1177511.RW2",
+  "H:/DCIM/117_PANA/P1177512.RW2",
+  "H:/DCIM/117_PANA/P1177513.RW2",
+  "H:/DCIM/117_PANA/P1177514.RW2",
+  "H:/DCIM/117_PANA/P1177515.RW2",
+  "H:/DCIM/117_PANA/P1177516.RW2",
+  "H:/DCIM/117_PANA/P1177517.RW2",
+  "H:/DCIM/117_PANA/P1177518.RW2",
+  "H:/DCIM/117_PANA/P1177519.RW2",
+  "H:/DCIM/117_PANA/P1177520.RW2",
+  "H:/DCIM/117_PANA/P1177521.RW2",
+  "H:/DCIM/117_PANA/P1177522.RW2",
+  "H:/DCIM/117_PANA/P1177523.RW2",
+  "H:/DCIM/117_PANA/P1177524.RW2",
+  "H:/DCIM/117_PANA/P1177525.RW2",
+  "H:/DCIM/117_PANA/P1177526.RW2",
+  "H:/DCIM/117_PANA/P1177527.RW2",
+  "H:/DCIM/117_PANA/P1177528.RW2",
+  "H:/DCIM/117_PANA/P1177529.RW2",
+  "H:/DCIM/117_PANA/P1177530.RW2",
+  "H:/DCIM/117_PANA/P1177531.RW2",
+  "H:/DCIM/117_PANA/P1177532.RW2",
+  "H:/DCIM/117_PANA/P1177533.RW2",
+  "H:/DCIM/117_PANA/P1177534.RW2",
+  "H:/DCIM/117_PANA/P1177535.RW2",
+  "H:/DCIM/117_PANA/P1177536.RW2",
+  "H:/DCIM/117_PANA/P1177537.RW2",
+  "H:/DCIM/117_PANA/P1177538.RW2",
+  "H:/DCIM/117_PANA/P1177539.RW2",
+  "H:/DCIM/117_PANA/P1177540.RW2",
+  "H:/DCIM/117_PANA/P1177541.RW2",
+  "H:/DCIM/117_PANA/P1177542.RW2",
+  "H:/DCIM/117_PANA/P1177543.RW2",
+  "H:/DCIM/117_PANA/P1177544.RW2",
+  "H:/DCIM/117_PANA/P1177545.RW2",
+  "H:/DCIM/117_PANA/P1177546.RW2",
+  "H:/DCIM/117_PANA/P1177547.RW2",
+  "H:/DCIM/117_PANA/P1177548.RW2",
+  "H:/DCIM/117_PANA/P1177549.RW2"
+ ],
+ "full": {
+  "out": "C:/Users/coope/Desktop/cooperbrown.org/source-media/l3-blue-angel/l3-liftoff-6k-30fps.mp4",
+  "fps": 30,
+  "slow_out": "C:/Users/coope/Desktop/cooperbrown.org/source-media/l3-blue-angel/l3-liftoff-6k-10fps.mp4",
+  "slow_fps": 10
+ },
+ "web": {
+  "out": "C:/Users/coope/AppData/Local/Temp/claude/87ebb26090c20a4a/c8a647a2-4904-4211-823c-afcda5a509af/scratchpad/l3burst/liftoff.mp4",
+  "fps": 15,
+  "crop": [
+   358,
+   0,
+   5344,
+   4008
+  ],
+  "size": [
+   800,
+   600
+  ],
+  "poster": 30
+ },
+ "exposure": 0.15,
+ "highlights": -100,
+ "shadows": 9,
+ "tnr": 0,
+ "chroma_nr": 0
+}
